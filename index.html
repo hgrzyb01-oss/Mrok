@@ -1,0 +1,1329 @@
+```html
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Xanaxar i Szpital Jasnowidza</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Comic+Neue:wght@700&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <style>
+        /* Blokada przypadkowego przewijania i zaznaczania tekstu podczas gry na telefonie */
+        * {
+            box-sizing: border-box;
+            user-select: none;
+            -webkit-user-select: none;
+            -webkit-touch-callout: none;
+        }
+        html, body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100dvh;
+            background-color: #06060a;
+            color: #e2e8f0;
+            font-family: 'Inter', sans-serif;
+            overflow: hidden;
+            touch-action: none;
+        }
+        .font-gothic {
+            font-family: 'Cinzel', serif;
+        }
+        .font-meme {
+            font-family: 'Comic Neue', cursive, sans-serif;
+        }
+        canvas {
+            display: block;
+            width: 100%;
+            height: 100%;
+            touch-action: none;
+        }
+        /* Halucynacje i działanie tabletek / zastrzyków */
+        @keyframes dizzyTrip {
+            0% { filter: hue-rotate(0deg) saturate(1.8); transform: scale(1) rotate(0deg); }
+            25% { filter: hue-rotate(42deg) saturate(2.4) blur(0.8px); transform: scale(1.015) rotate(0.9deg); }
+            50% { filter: hue-rotate(-32deg) saturate(2.0); transform: scale(0.992) rotate(-0.9deg); }
+            75% { filter: hue-rotate(28deg) saturate(2.5) blur(0.8px); transform: scale(1.012) rotate(0.6deg); }
+            100% { filter: hue-rotate(0deg) saturate(1.8); transform: scale(1) rotate(0deg); }
+        }
+        .poisoned-canvas {
+            animation: dizzyTrip 1.45s infinite ease-in-out;
+        }
+        .btn-gothic {
+            background: linear-gradient(180deg, #7c3aed 0%, #3b0764 100%);
+            border: 2px solid #d8b4fe;
+            box-shadow: 0 0 18px rgba(192, 132, 252, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+            transition: transform 0.14s ease, box-shadow 0.14s ease, background 0.14s ease;
+            touch-action: manipulation;
+        }
+        .btn-gothic:hover {
+            background: linear-gradient(180deg, #8b5cf6 0%, #4c1d95 100%);
+            box-shadow: 0 0 26px rgba(250, 204, 21, 0.7);
+            transform: translateY(-1px) scale(1.015);
+        }
+        .btn-gothic:active {
+            transform: translateY(1px) scale(0.99);
+        }
+        .touch-btn {
+            background: rgba(24, 20, 62, 0.78);
+            border: 2px solid rgba(192, 132, 252, 0.7);
+            backdrop-filter: blur(4px);
+            touch-action: none;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
+        }
+        .touch-btn:active, .touch-btn.active {
+            background: rgba(147, 51, 234, 0.94);
+            border-color: #facc15;
+            transform: scale(0.94);
+        }
+        @keyframes psychiatristPulse {
+            0%, 100% { transform: translateX(-50%) scale(1); }
+            50% { transform: translateX(-50%) scale(1.025); }
+        }
+        .psychiatrist-callout {
+            animation: psychiatristPulse 1.35s infinite ease-in-out;
+        }
+    </style>
+</head>
+<body class="relative w-full h-dvh bg-[#06060a] text-slate-100 overflow-hidden select-none">
+
+    <div id="game-wrapper" class="relative w-full h-full overflow-hidden">
+        <canvas id="gameCanvas"></canvas>
+
+        <!-- KOMPAKTOWY GÓRNY HUD -->
+        <header id="hud" class="hidden fixed top-1.5 left-1.5 right-1.5 pointer-events-none flex flex-wrap items-center justify-between gap-1.5 z-20 text-[11px] sm:text-xs">
+            <!-- Odporność, Trzecie Oko i status Xanax-Tox -->
+            <div class="pointer-events-auto flex items-center gap-2 bg-slate-950/85 border border-purple-800/60 px-2.5 py-1 rounded-xl backdrop-blur-sm">
+                <div class="flex items-center gap-1" title="Odporność Jasnowidza">
+                    <span>🧠</span>
+                    <div class="w-11 sm:w-20 h-1.5 bg-slate-900 rounded-full overflow-hidden">
+                        <div id="hp-bar" class="h-full bg-rose-500 transition-all duration-150" style="width: 100%;"></div>
+                    </div>
+                    <span id="hp-text" class="font-bold text-rose-300 tabular-nums">100%</span>
+                </div>
+                <div class="flex items-center gap-1" title="Dar Jasnowidzenia — Trzecie Oko (E / Shift)">
+                    <span>👁️</span>
+                    <div class="w-11 sm:w-20 h-1.5 bg-slate-900 rounded-full overflow-hidden">
+                        <div id="vision-bar" class="h-full bg-gradient-to-r from-purple-400 to-amber-300 transition-all duration-100" style="width: 100%;"></div>
+                    </div>
+                    <span id="vision-text" class="font-bold text-amber-300 tabular-nums">100%</span>
+                </div>
+                <span id="poison-indicator" class="hidden font-meme font-bold text-amber-300 animate-pulse">💊 XANAX-TOX</span>
+            </div>
+
+            <!-- Postęp, punkty i pasek bossa Xanaxara -->
+            <div class="pointer-events-auto flex items-center gap-2 bg-slate-950/85 border border-slate-800/75 px-2.5 py-1 rounded-xl backdrop-blur-sm">
+                <span id="zone-title" class="font-gothic font-bold text-purple-300 hidden lg:inline">
+                    OPUSZCZONY SZPITAL JASNOWIDZA
+                </span>
+                <span class="text-amber-300 font-bold" title="Żelki i folia aluminiowa">🍬 <span id="crystals-count">0</span></span>
+                <span class="text-fuchsia-300 font-bold" title="Pokonani wrogowie i Xanaxar">🧹 <span id="kills-count">0</span></span>
+                <div id="boss-hp-container" class="hidden flex items-center gap-1.5 pl-2 border-l border-slate-700/80 text-yellow-300 font-bold">
+                    <span>🩺 Xanaxar:</span>
+                    <div class="w-12 sm:w-16 h-1.5 bg-slate-900 rounded-full overflow-hidden">
+                        <div id="boss-hp-bar" class="h-full bg-yellow-400 transition-all duration-150" style="width: 100%;"></div>
+                    </div>
+                    <span id="boss-hp-text" class="tabular-nums">3/3</span>
+                </div>
+            </div>
+
+            <!-- Przyciski szeptów, wyciszenia, restartu i pomocy "?" -->
+            <div class="pointer-events-auto flex items-center gap-1 relative">
+                <button id="whisper-now-btn" type="button" title="Wywołaj szept z zaświatów (G)" class="bg-slate-950/85 hover:bg-purple-950 border border-purple-700/60 text-purple-200 px-2 py-1 rounded-lg font-bold transition cursor-pointer">
+                    👻 Szept
+                </button>
+                <button id="mute-btn" type="button" title="Wycisz audio, szepty i głos (M)" class="bg-slate-950/85 hover:bg-slate-800 border border-purple-700/50 text-purple-200 px-2 py-1 rounded-lg font-bold transition cursor-pointer">
+                    🔊
+                </button>
+                <button id="restart-hud-btn" type="button" title="Restartuj od punktu kontrolnego" class="bg-slate-950/85 hover:bg-rose-950 border border-slate-700/60 text-slate-200 px-2 py-1 rounded-lg font-bold transition cursor-pointer">
+                    🔄
+                </button>
+                <button id="help-toggle-btn" type="button" title="Legenda sterowania" aria-expanded="false" class="bg-slate-950/85 hover:bg-slate-800 border border-slate-700/60 text-slate-300 w-6 h-6 rounded-lg font-bold flex items-center justify-center transition cursor-pointer">
+                    ?
+                </button>
+                <div id="help-popover" class="hidden fixed top-11 right-2 w-64 bg-slate-950/95 border border-purple-700/80 text-slate-200 p-2.5 rounded-xl shadow-2xl text-[11px] leading-snug backdrop-blur-md z-40">
+                    <div><strong class="text-white">A / D lub ◄ / ►:</strong> Bieg</div>
+                    <div><strong class="text-white">W / ▲ / Spacja:</strong> Podwójny skok</div>
+                    <div><strong class="text-yellow-300">F / X / Lewy Klik:</strong> Magiczna Miotła (zmiata wrogów i odbija strzykawki)</div>
+                    <div><strong class="text-amber-300">E / Shift:</strong> Dar Jasnowidzenia (ukryte mosty i duchy)</div>
+                    <div><strong class="text-purple-300">G:</strong> Szept • <strong class="text-purple-300">M:</strong> Wycisz</div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Komiksowy napis głębokiego głosu opętanego psychiatry Xanaxara -->
+        <div id="psychiatrist-quote-banner" class="hidden fixed top-11 left-1/2 -translate-x-1/2 psychiatrist-callout bg-slate-950/95 border-2 border-yellow-400 text-yellow-200 px-3.5 py-1.5 rounded-2xl shadow-[0_0_24px_rgba(250,204,21,0.35)] text-center max-w-md w-[92%] z-20 pointer-events-none">
+            <div class="text-[10px] font-extrabold uppercase tracking-wider text-rose-400">
+                🩺 MAG XANAXAR — OPĘTANY PSYCHIATRA (GŁĘBOKI GŁOS):
+            </div>
+            <p id="psychiatrist-quote-text" class="font-meme text-sm sm:text-base font-bold text-yellow-200 leading-tight">
+                „Masz, to ci pomoże. Jesteś chory.”
+            </p>
+        </div>
+
+        <!-- Komunikat fabularny -->
+        <div id="story-toast" class="hidden fixed top-24 left-1/2 -translate-x-1/2 bg-slate-950/88 border border-purple-500/60 text-amber-200 px-3 py-1 rounded-xl shadow-lg text-center max-w-md w-[90%] z-20 pointer-events-none">
+            <p id="story-toast-text" class="font-meme text-xs sm:text-[13px] font-bold"></p>
+        </div>
+
+        <!-- Kompaktowa podpowiedź na ekranach desktopowych -->
+        <div id="desktop-hint" class="hidden sm:block fixed bottom-1.5 left-2 bg-slate-950/65 border border-slate-800/60 text-slate-300/90 px-2 py-0.5 rounded-lg text-[11px] pointer-events-none z-10">
+            [A/D] Ruch • [Spacja/W] Skok x2 • [F/X/Klik] Magiczna Miotła 🧹 • [E/Shift] Trzecie Oko 👁️ • [G] Szept
+        </div>
+
+        <!-- PRZYCISKI DOTYKOWE NA TELEFON (WIELODOTYK + TOUCH-ACTION: NONE) -->
+        <div id="touch-controls" class="hidden fixed bottom-3 left-0 right-0 px-3 flex justify-between items-end z-20 pointer-events-none">
+            <div class="flex gap-2.5 pointer-events-auto">
+                <button id="btn-left" type="button" aria-label="W lewo" class="touch-btn w-13 h-13 sm:w-14 sm:h-14 px-3.5 py-3 rounded-2xl flex items-center justify-center text-xl text-white font-bold">
+                    ←
+                </button>
+                <button id="btn-right" type="button" aria-label="W prawo" class="touch-btn w-13 h-13 sm:w-14 sm:h-14 px-3.5 py-3 rounded-2xl flex items-center justify-center text-xl text-white font-bold">
+                    →
+                </button>
+            </div>
+
+            <div class="flex gap-2 items-end pointer-events-auto">
+                <button id="btn-vision" type="button" aria-label="Wizja — Trzecie Oko" class="touch-btn px-2.5 py-2 h-13 sm:h-14 rounded-2xl flex flex-col items-center justify-center text-amber-300 font-bold border-amber-400/60">
+                    <span class="text-base leading-none">👁️</span>
+                    <span class="text-[9px] uppercase tracking-wide mt-0.5">WIZJA</span>
+                </button>
+                <button id="btn-broom" type="button" aria-label="Miotła" class="touch-btn px-3 py-2 h-13 sm:h-14 rounded-2xl flex flex-col items-center justify-center text-yellow-300 font-bold border-yellow-400/75">
+                    <span class="text-base leading-none">🧹</span>
+                    <span class="text-[9px] uppercase tracking-wide mt-0.5">MIOTŁA</span>
+                </button>
+                <button id="btn-jump" type="button" aria-label="Skok" class="touch-btn px-3.5 py-2 h-14 sm:h-15 rounded-2xl flex flex-col items-center justify-center text-white font-extrabold border-purple-300/80">
+                    <span class="text-base leading-none">▲</span>
+                    <span class="text-[9px] uppercase tracking-wide mt-0.5">SKOK</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- EKRAN STARTOWY -->
+        <div id="start-screen" class="fixed inset-0 bg-slate-950/90 backdrop-blur-sm flex items-center justify-center p-3 z-30 overflow-y-auto">
+            <div class="max-w-lg w-full my-auto bg-slate-900/95 border border-purple-700/80 rounded-2xl p-4 sm:p-5 shadow-2xl text-center">
+                <div class="inline-block px-2.5 py-0.5 rounded-full bg-yellow-950/90 border border-yellow-500/70 text-yellow-300 text-[10px] font-bold tracking-wider uppercase mb-1.5">
+                    Horror-Komedia • Szpital Psychiatryczny • Memy
+                </div>
+                <h1 class="font-gothic text-lg sm:text-2xl font-black text-transparent bg-clip-text bg-gradient-to-r from-purple-300 via-amber-200 to-yellow-400 mb-2">
+                    XANAXAR I SZPITAL JASNOWIDZA
+                </h1>
+                <p class="text-slate-200 text-xs sm:text-[13px] leading-relaxed mb-3 bg-slate-950/75 p-2.5 rounded-xl border border-purple-900/60">
+                    Budzisz się jako <strong class="text-amber-300">Jasnowidz</strong> w szpitalu opanowanym przez <strong class="text-rose-400">diabły</strong>, <strong class="text-violet-300">zmutowane mopy</strong> i <strong class="text-emerald-300">ludzi w białych kitlach ze strzykawkami</strong>! Masz <strong class="text-yellow-300">Magiczną Miotłę</strong>, by ich zmiatać i odbijać zastrzyki, a na końcu czeka <strong class="text-fuchsia-400">Mag Xanaxar</strong> — opętany psychiatra próbujący odebrać Ci dar lekami i tabletkami <strong class="text-amber-300">Xanax-Tox</strong>!
+                </p>
+
+                <div class="grid grid-cols-2 gap-2 text-left bg-slate-950/80 p-2.5 rounded-xl border border-slate-800 mb-3.5 text-[11px] sm:text-xs">
+                    <div><strong class="text-yellow-300">🧹 Miotła (F/X/Klik):</strong> <span class="text-slate-400">Zmiata wrogów i odbija strzykawki.</span></div>
+                    <div><strong class="text-white">🦘 Ruch i Skok x2:</strong> <span class="text-slate-400">A/D + Spacja/W lub dotyk.</span></div>
+                    <div><strong class="text-amber-300">👁️ Trzecie Oko (E):</strong> <span class="text-slate-400">Odsłania ukryte mosty i duchy.</span></div>
+                    <div><strong class="text-emerald-300">🩺 Xanaxar:</strong> <span class="text-slate-400">„Masz, to ci pomoże. Jesteś chory.”</span></div>
+                </div>
+
+                <div class="flex flex-col sm:flex-row gap-2 justify-center items-center">
+                    <button id="start-btn" type="button" class="btn-gothic w-full sm:w-auto px-5 py-2.5 rounded-xl text-white font-gothic font-bold text-xs sm:text-sm tracking-wider cursor-pointer">
+                        ZACZNIJ UCIECZKĘ
+                    </button>
+                    <button id="download-html-start" type="button" title="Pobierz kompletny plik HTML, aby wrzucić go na GitHub Pages lub Netlify Drop" class="w-full sm:w-auto bg-slate-800 hover:bg-slate-700 border border-slate-600 px-3 py-2.5 rounded-xl text-slate-200 font-bold text-xs cursor-pointer transition">
+                        📥 Pobierz HTML pod link
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- EKRAN PRZEGRANEJ -->
+        <div id="gameover-screen" class="hidden fixed inset-0 bg-slate-950/90 backdrop-blur-sm flex items-center justify-center p-3 z-30 overflow-y-auto">
+            <div class="max-w-sm w-full my-auto bg-slate-900 border border-emerald-500/80 rounded-2xl p-4 sm:p-5 shadow-2xl text-center">
+                <div class="text-3xl mb-1.5">💉😵‍💫🩺</div>
+                <h2 class="font-gothic text-xl font-black text-emerald-300 mb-1.5">
+                    DOPADLI CIĘ ZE STRZYKAWKĄ!
+                </h2>
+                <p class="font-meme text-xs text-yellow-300 mb-2">
+                    „Masz, to ci pomoże. Jesteś chory.”
+                </p>
+                <p id="gameover-reason" class="text-slate-300 text-xs sm:text-[13px] mb-4 leading-relaxed">
+                    Mag Xanaxar i ludzie w białych kitlach próbowali odebrać Ci dar jasnowidzenia!
+                </p>
+                <div class="flex flex-col sm:flex-row gap-2 justify-center text-xs sm:text-sm">
+                    <button id="retry-checkpoint-btn" type="button" class="btn-gothic px-4 py-2 rounded-xl text-white font-bold cursor-pointer">
+                        🔄 Punkt Kontrolny
+                    </button>
+                    <button id="retry-full-btn" type="button" class="bg-slate-800 hover:bg-slate-700 border border-slate-600 px-4 py-2 rounded-xl text-slate-200 font-bold cursor-pointer transition">
+                        Od początku
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- EKRAN WYGRANEJ: PLOT TWIST W STYLU SCARY MOVIE -->
+        <div id="victory-screen" class="hidden fixed inset-0 bg-slate-100/95 text-slate-900 backdrop-blur-sm flex items-center justify-center p-3 z-30 overflow-y-auto">
+            <div class="max-w-xl w-full my-auto bg-white border-2 border-slate-900 rounded-2xl p-4 sm:p-5 shadow-2xl text-center">
+                <div class="inline-block px-2.5 py-0.5 rounded-full bg-amber-300 border border-slate-900 text-slate-900 text-[10px] font-extrabold uppercase tracking-wider mb-1.5">
+                    💡 ZAPALAJĄ SIĘ JASNE JARZENIÓWKI... PLOT TWIST!
+                </div>
+                <h2 class="font-gothic text-lg sm:text-2xl font-black text-slate-900 mb-2">
+                    TO NIE PLAGA DEMONÓW — TO CHOROBA PSYCHICZNA!
+                </h2>
+
+                <div class="bg-sky-50 border border-slate-800 rounded-xl p-3 mb-3 text-left">
+                    <div class="flex flex-col sm:flex-row items-center gap-3">
+                        <div class="w-44 h-24 bg-white border border-slate-800 rounded-lg flex items-center justify-center shrink-0 overflow-hidden">
+                            <svg viewBox="0 0 220 130" class="w-full h-full">
+                                <rect x="0" y="0" width="220" height="105" fill="#e0f2fe"/>
+                                <rect x="0" y="105" width="220" height="25" fill="#cbd5e1"/>
+                                <rect x="55" y="6" width="110" height="6" rx="3" fill="#fef08a" stroke="#0f172a" stroke-width="1.5"/>
+                                <rect x="28" y="55" width="26" height="50" rx="4" fill="#ffffff" stroke="#0f172a" stroke-width="2"/>
+                                <circle cx="41" cy="42" r="11" fill="#fed7aa" stroke="#0f172a" stroke-width="2"/>
+                                <path d="M33 56 Q41 70 49 56" fill="none" stroke="#475569" stroke-width="2"/>
+                                <text x="41" y="25" font-size="8" font-weight="bold" text-anchor="middle" fill="#0f172a">Dr Nowak</text>
+                                <rect x="100" y="60" width="24" height="45" rx="4" fill="#93c5fd" stroke="#0f172a" stroke-width="2"/>
+                                <circle cx="112" cy="47" r="10" fill="#fed7aa" stroke="#0f172a" stroke-width="2"/>
+                                <path d="M100 42 Q112 24 124 42 Z" fill="#94a3b8" stroke="#0f172a" stroke-width="2"/>
+                                <line x1="131" y1="30" x2="131" y2="105" stroke="#78350f" stroke-width="3"/>
+                                <rect x="123" y="99" width="16" height="6" fill="#eab308" stroke="#0f172a" stroke-width="1.5"/>
+                                <text x="112" y="20" font-size="8" font-weight="bold" text-anchor="middle" fill="#b91c1c">"Jasnowidz"</text>
+                                <rect x="168" y="58" width="24" height="47" rx="4" fill="#f9a8d4" stroke="#0f172a" stroke-width="2"/>
+                                <circle cx="180" cy="45" r="10" fill="#fed7aa" stroke="#0f172a" stroke-width="2"/>
+                                <text x="180" y="25" font-size="8" font-weight="bold" text-anchor="middle" fill="#0f172a">P. Halinka</text>
+                            </svg>
+                        </div>
+                        <div class="text-[11px] sm:text-xs text-slate-800 space-y-1 leading-snug">
+                            <p><strong>Prawda wychodzi na jaw!</strong> Żadnej plagi demonów nie było — to choroba psychiczna i halucynacje.</p>
+                            <p>🧹 Twoja potężna „Magiczna Miotła” to <strong>zwykła szczotka sprzątaczki Halinki</strong> z korytarza!</p>
+                            <p>💉 „Białe kitle ze strzykawkami” to pielęgniarze, którzy mieli tylko <strong>witaminę B12</strong>, a „diabły” to pacjenci w czerwonych bluzach i klapkach Kubota.</p>
+                            <p>🩺 „Mag Xanaxar” to psychiatra, który spokojnie powtarzał: <em>„Masz, to ci pomoże. Jesteś chory.”</em>, próbując Ci pomóc!</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-2 mb-3 text-xs">
+                    <div class="bg-amber-100 border border-amber-400 rounded-xl p-2">
+                        <div class="text-[10px] uppercase font-bold text-amber-800">Zebrane Żelki / Pokonani</div>
+                        <div class="text-base font-black text-amber-900"><span id="final-crystals">0</span> 🍬 / <span id="final-kills">0</span> 🧹</div>
+                    </div>
+                    <div class="bg-purple-100 border border-purple-400 rounded-xl p-2">
+                        <div class="text-[10px] uppercase font-bold text-purple-800">Ranga Jasnowidza</div>
+                        <div id="enlightenment-rank" class="text-xs sm:text-sm font-black text-purple-950 mt-0.5">Arcymistrz Szczotki Halinki</div>
+                    </div>
+                </div>
+
+                <div class="flex flex-col sm:flex-row gap-2 justify-center">
+                    <button id="play-again-btn" type="button" class="btn-gothic px-5 py-2 rounded-xl text-white font-gothic font-bold text-xs sm:text-sm tracking-wider cursor-pointer">
+                        🔄 ZAGRAJ JESZCZE RAZ
+                    </button>
+                    <button id="download-html-win" type="button" class="bg-slate-900 hover:bg-slate-800 text-amber-300 border border-slate-700 px-4 py-2 rounded-xl font-bold text-xs cursor-pointer transition">
+                        📥 Pobierz HTML pod link
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        /**
+         * SZEPTY, GŁOSY, DŹWIĘKI I GŁĘBOKI GŁOS OPĘTANEGO PSYCHIATRY XANAXARA
+         */
+        const WHISPER_LINES = [
+            "Oni są w ścianach...",
+            "Płaska Ziemia to spisek gołębi...",
+            "Czemu ten diabeł ma klapki Kubota?",
+            "Ssszyyy... białe kitle idą ze strzykawką...",
+            "Zmiataj ich Magiczną Miotłą, Jasnowidzu!",
+            "Nie daj się złapać na tabletki Xanax-Tox...",
+            "Ktoś przestawił korytarz o 180 stopni...",
+            "Sssz-sz-sz... słyszysz ten szept za plecami?"
+        ];
+
+        const PSYCHIATRIST_LINE = "Masz, to ci pomoże. Jesteś chory.";
+
+        let floatingWhispers = [];
+        let psychiatristQuoteTimeout = null;
+        let toastTimeout = null;
+        let camera = { x: 0, y: 0, shake: 0 };
+        let width = window.innerWidth;
+        let height = window.innerHeight;
+        let gameState = 'START';
+
+        function showPsychiatristQuote(line = PSYCHIATRIST_LINE, duration = 3600) {
+            const banner = document.getElementById('psychiatrist-quote-banner');
+            const textEl = document.getElementById('psychiatrist-quote-text');
+            if (!banner || !textEl) return;
+            textEl.textContent = `„${line}”`;
+            banner.classList.remove('hidden');
+            clearTimeout(psychiatristQuoteTimeout);
+            psychiatristQuoteTimeout = setTimeout(() => {
+                banner.classList.add('hidden');
+            }, duration);
+        }
+
+        function showStoryToast(text, duration = 3200) {
+            const toast = document.getElementById('story-toast');
+            const textEl = document.getElementById('story-toast-text');
+            if (!toast || !textEl) return;
+            textEl.textContent = text;
+            toast.classList.remove('hidden');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('hidden');
+            }, duration);
+        }
+
+        class HorrorWhisperEngine {
+            constructor() {
+                this.ctx = null;
+                this.muted = false;
+                this.ambientInterval = null;
+                this.whisperInterval = null;
+                this.choirInterval = null;
+                this.visionOsc = null;
+                this.visionGain = null;
+                this.plVoice = null;
+                this.whisperIndex = 0;
+                this.lastPsychiatristVoiceAt = 0;
+            }
+
+            init() {
+                try {
+                    if (!this.ctx) {
+                        const AudioContext = window.AudioContext || window.webkitAudioContext;
+                        if (AudioContext) {
+                            this.ctx = new AudioContext();
+                        }
+                    }
+                    if (this.ctx && this.ctx.state === 'suspended') {
+                        this.ctx.resume().catch(() => {});
+                    }
+                    this.loadPolishVoice();
+                    this.startAmbient();
+                    this.startSpectralChoir();
+                    this.startWhispers();
+                } catch (e) {}
+            }
+
+            loadPolishVoice() {
+                if (!('speechSynthesis' in window)) return;
+                const pickVoice = () => {
+                    try {
+                        const voices = window.speechSynthesis.getVoices() || [];
+                        this.plVoice = voices.find(v => v.lang && v.lang.toLowerCase().startsWith('pl')) || null;
+                    } catch (e) {}
+                };
+                pickVoice();
+                try {
+                    window.speechSynthesis.onvoiceschanged = pickVoice;
+                } catch (e) {}
+            }
+
+            toggleMute() {
+                this.muted = !this.muted;
+                if (this.muted) {
+                    if (this.visionGain && this.ctx) {
+                        try {
+                            this.visionGain.gain.setTargetAtTime(0, this.ctx.currentTime, 0.05);
+                        } catch (e) {}
+                    }
+                    if ('speechSynthesis' in window) {
+                        try { window.speechSynthesis.cancel(); } catch (e) {}
+                    }
+                }
+                return this.muted;
+            }
+
+            playTone(freq, type, duration, vol = 0.14, slideTo = null) {
+                if (this.muted || !this.ctx) return;
+                try {
+                    const now = this.ctx.currentTime;
+                    const osc = this.ctx.createOscillator();
+                    const gain = this.ctx.createGain();
+                    osc.type = type;
+                    osc.frequency.setValueAtTime(freq, now);
+                    if (slideTo) {
+                        osc.frequency.exponentialRampToValueAtTime(slideTo, now + duration);
+                    }
+                    gain.gain.setValueAtTime(vol, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+                    osc.connect(gain);
+                    gain.connect(this.ctx.destination);
+                    osc.start(now);
+                    osc.stop(now + duration);
+                } catch (e) {}
+            }
+
+            playDeepPsychiatristBass(duration = 2.4) {
+                if (this.muted || !this.ctx) return;
+                try {
+                    const now = this.ctx.currentTime;
+                    const lp = this.ctx.createBiquadFilter();
+                    lp.type = 'lowpass';
+                    lp.frequency.setValueAtTime(165, now);
+                    lp.frequency.linearRampToValueAtTime(92, now + duration);
+                    lp.Q.setValueAtTime(4.5, now);
+
+                    const gain = this.ctx.createGain();
+                    gain.gain.setValueAtTime(0.001, now);
+                    gain.gain.linearRampToValueAtTime(0.24, now + 0.18);
+                    gain.gain.setValueAtTime(0.19, now + Math.max(0.2, duration - 0.5));
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+
+                    [46.25, 69.3].forEach((freq, idx) => {
+                        const osc = this.ctx.createOscillator();
+                        osc.type = idx === 0 ? 'sawtooth' : 'triangle';
+                        osc.frequency.setValueAtTime(freq, now);
+                        osc.frequency.linearRampToValueAtTime(freq * 0.85, now + duration);
+                        osc.connect(lp);
+                        osc.start(now);
+                        osc.stop(now + duration);
+                    });
+
+                    lp.connect(gain);
+                    gain.connect(this.ctx.destination);
+                } catch (e) {}
+            }
+
+            speakPsychiatristLine(line = PSYCHIATRIST_LINE, force = false) {
+                const nowMs = Date.now();
+                if (!force && nowMs - this.lastPsychiatristVoiceAt < 3800) {
+                    showPsychiatristQuote(line, 3200);
+                    return;
+                }
+                this.lastPsychiatristVoiceAt = nowMs;
+                showPsychiatristQuote(line, 3800);
+
+                if (this.muted) return;
+                this.playDeepPsychiatristBass(2.5);
+
+                if ('speechSynthesis' in window) {
+                    try {
+                        window.speechSynthesis.cancel();
+                        const utter = new SpeechSynthesisUtterance(line);
+                        utter.lang = 'pl-PL';
+                        if (this.plVoice) utter.voice = this.plVoice;
+                        utter.pitch = 0.38;
+                        utter.rate = 0.78;
+                        utter.volume = 1.0;
+                        window.speechSynthesis.speak(utter);
+                    } catch (e) {}
+                }
+            }
+
+            playFormantWhisper(duration = 2.4) {
+                if (this.muted || !this.ctx) return;
+                try {
+                    const now = this.ctx.currentTime;
+                    const bufferSize = Math.floor(this.ctx.sampleRate * duration);
+                    const buffer = this.ctx.createBuffer(1, bufferSize, this.ctx.sampleRate);
+                    const data = buffer.getChannelData(0);
+
+                    let b0 = 0, b1 = 0, b2 = 0, b3 = 0, b4 = 0, b5 = 0, b6 = 0;
+                    for (let i = 0; i < bufferSize; i++) {
+                        const white = Math.random() * 2 - 1;
+                        b0 = 0.99886 * b0 + white * 0.0555179;
+                        b1 = 0.99332 * b1 + white * 0.0750759;
+                        b2 = 0.96900 * b2 + white * 0.1538520;
+                        b3 = 0.86650 * b3 + white * 0.3104856;
+                        b4 = 0.55000 * b4 + white * 0.5329522;
+                        b5 = -0.7616 * b5 - white * 0.0168980;
+                        const pink = (b0 + b1 + b2 + b3 + b4 + b5 + b6 + white * 0.5362) * 0.045;
+                        b6 = white * 0.115926;
+
+                        const t = i / this.ctx.sampleRate;
+                        const syllableEnv = Math.max(0.15, Math.sin(t * 7.5) * Math.cos(t * 3.2 + 0.7) + 0.65);
+                        data[i] = (pink + white * 0.018) * syllableEnv;
+                    }
+
+                    const noise = this.ctx.createBufferSource();
+                    noise.buffer = buffer;
+
+                    const formantFreqs = [600, 1400, 2600];
+                    const formantQs = [4.0, 5.5, 6.0];
+                    const merger = this.ctx.createGain();
+                    merger.gain.setValueAtTime(0.85, now);
+
+                    formantFreqs.forEach((fFreq, idx) => {
+                        const filter = this.ctx.createBiquadFilter();
+                        filter.type = 'bandpass';
+                        filter.frequency.setValueAtTime(fFreq, now);
+                        filter.frequency.linearRampToValueAtTime(fFreq * (idx % 2 === 0 ? 1.18 : 0.86), now + duration);
+                        filter.Q.setValueAtTime(formantQs[idx], now);
+                        noise.connect(filter);
+                        filter.connect(merger);
+                    });
+
+                    const panner = this.ctx.createStereoPanner ? this.ctx.createStereoPanner() : null;
+                    if (panner) {
+                        const dir = Math.random() > 0.5 ? 1 : -1;
+                        panner.pan.setValueAtTime(-dir * 0.9, now);
+                        panner.pan.linearRampToValueAtTime(dir * 0.9, now + duration);
+                    }
+
+                    const masterGain = this.ctx.createGain();
+                    masterGain.gain.setValueAtTime(0.001, now);
+                    masterGain.gain.linearRampToValueAtTime(0.28, now + 0.45);
+                    masterGain.gain.setValueAtTime(0.24, now + Math.max(0.5, duration - 0.6));
+                    masterGain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+
+                    if (panner) {
+                        merger.connect(panner);
+                        panner.connect(masterGain);
+                    } else {
+                        merger.connect(masterGain);
+                    }
+                    masterGain.connect(this.ctx.destination);
+                    noise.start(now);
+                } catch (e) {}
+            }
+
+            playGhostlyMoan() {
+                if (this.muted || !this.ctx) return;
+                try {
+                    const now = this.ctx.currentTime;
+                    const dur = 2.8;
+                    const baseNotes = [110, 130.81, 146.83, 164.81, 196.0];
+                    const root = baseNotes[Math.floor(Math.random() * baseNotes.length)];
+
+                    const delay = this.ctx.createDelay();
+                    delay.delayTime.setValueAtTime(0.3, now);
+                    const feedback = this.ctx.createGain();
+                    feedback.gain.setValueAtTime(0.42, now);
+                    delay.connect(feedback);
+                    feedback.connect(delay);
+
+                    const masterGain = this.ctx.createGain();
+                    masterGain.gain.setValueAtTime(0.001, now);
+                    masterGain.gain.linearRampToValueAtTime(0.055, now + 0.85);
+                    masterGain.gain.exponentialRampToValueAtTime(0.0008, now + dur);
+
+                    const lfo = this.ctx.createOscillator();
+                    const lfoGain = this.ctx.createGain();
+                    lfo.frequency.setValueAtTime(4.8, now);
+                    lfoGain.gain.setValueAtTime(6.0, now);
+                    lfo.connect(lfoGain);
+                    lfo.start(now);
+                    lfo.stop(now + dur);
+
+                    [root, root * 1.498].forEach((freq, i) => {
+                        const osc = this.ctx.createOscillator();
+                        osc.type = i === 0 ? 'triangle' : 'sawtooth';
+                        osc.frequency.setValueAtTime(freq, now);
+                        osc.frequency.exponentialRampToValueAtTime(freq * 0.88, now + dur);
+                        lfoGain.connect(osc.frequency);
+
+                        const lp = this.ctx.createBiquadFilter();
+                        lp.type = 'lowpass';
+                        lp.frequency.setValueAtTime(520, now);
+
+                        osc.connect(lp);
+                        lp.connect(masterGain);
+                        lp.connect(delay);
+                        osc.start(now);
+                        osc.stop(now + dur);
+                    });
+
+                    delay.connect(masterGain);
+                    masterGain.connect(this.ctx.destination);
+                } catch (e) {}
+            }
+
+            speakWhisper(text, pitchOverride = null) {
+                floatingWhispers.push({
+                    text: `"${text}"`,
+                    x: camera.x + width * (0.22 + Math.random() * 0.56),
+                    y: 125 + Math.random() * 140,
+                    vx: (Math.random() - 0.5) * 0.65,
+                    vy: -0.35,
+                    life: 240,
+                    maxLife: 240
+                });
+
+                if (this.muted) return;
+                this.playFormantWhisper(2.3);
+
+                if ('speechSynthesis' in window) {
+                    try {
+                        window.speechSynthesis.cancel();
+                        const utter = new SpeechSynthesisUtterance(text);
+                        utter.lang = 'pl-PL';
+                        if (this.plVoice) utter.voice = this.plVoice;
+                        utter.pitch = pitchOverride !== null ? pitchOverride : (Math.random() > 0.5 ? 0.55 : 1.42);
+                        utter.rate = 0.92;
+                        utter.volume = 0.82;
+                        window.speechSynthesis.speak(utter);
+                    } catch (e) {}
+                }
+            }
+
+            triggerNextWhisper() {
+                const line = WHISPER_LINES[this.whisperIndex % WHISPER_LINES.length];
+                this.whisperIndex++;
+                this.speakWhisper(line);
+                if (Math.random() > 0.35) {
+                    this.playGhostlyMoan();
+                }
+            }
+
+            startWhispers() {
+                if (this.whisperInterval) clearInterval(this.whisperInterval);
+                this.whisperInterval = setInterval(() => {
+                    if (gameState === 'PLAYING') {
+                        this.triggerNextWhisper();
+                    }
+                }, 6000);
+            }
+
+            startSpectralChoir() {
+                if (this.choirInterval) clearInterval(this.choirInterval);
+                this.choirInterval = setInterval(() => {
+                    if (gameState === 'PLAYING' && !this.muted) {
+                        this.playGhostlyMoan();
+                    }
+                }, 8200);
+            }
+
+            jump(isDouble = false) {
+                if (isDouble) {
+                    this.playTone(320, 'triangle', 0.16, 0.12, 640);
+                } else {
+                    this.playTone(190, 'square', 0.16, 0.09, 440);
+                }
+            }
+
+            broomSwing() {
+                this.playTone(540, 'triangle', 0.14, 0.16, 180);
+                setTimeout(() => this.playTone(880, 'sine', 0.14, 0.1, 1320), 40);
+            }
+
+            broomSmash() {
+                this.playTone(180, 'sawtooth', 0.22, 0.22, 55);
+                setTimeout(() => this.playTone(660, 'triangle', 0.18, 0.14, 990), 45);
+            }
+
+            collectCrystal() {
+                this.playTone(680, 'sine', 0.12, 0.14, 1020);
+                setTimeout(() => this.playTone(1020, 'triangle', 0.2, 0.12, 1360), 60);
+            }
+
+            throwPill() {
+                this.playTone(580, 'sawtooth', 0.16, 0.09, 220);
+            }
+
+            poisonHit() {
+                this.playTone(145, 'sawtooth', 0.42, 0.24, 60);
+                this.playGhostlyMoan();
+            }
+
+            checkpoint() {
+                this.playTone(350, 'triangle', 0.18, 0.14, 520);
+            }
+
+            bossHit() {
+                this.playTone(240, 'sawtooth', 0.3, 0.22, 90);
+            }
+
+            win() {
+                if ('speechSynthesis' in window) {
+                    try { window.speechSynthesis.cancel(); } catch (e) {}
+                }
+                const notes = [523.25, 659.25, 783.99, 1046.5];
+                notes.forEach((n, idx) => {
+                    setTimeout(() => this.playTone(n, 'triangle', 0.3, 0.16), idx * 120);
+                });
+            }
+
+            setVisionHum(active) {
+                if (!this.ctx || this.muted) return;
+                if (active) {
+                    if (!this.visionOsc) {
+                        try {
+                            this.visionOsc = this.ctx.createOscillator();
+                            this.visionGain = this.ctx.createGain();
+                            this.visionOsc.type = 'sine';
+                            this.visionOsc.frequency.setValueAtTime(165, this.ctx.currentTime);
+                            this.visionGain.gain.setValueAtTime(0.001, this.ctx.currentTime);
+                            this.visionGain.gain.linearRampToValueAtTime(0.06, this.ctx.currentTime + 0.15);
+                            this.visionOsc.connect(this.visionGain);
+                            this.visionGain.connect(this.ctx.destination);
+                            this.visionOsc.start();
+                        } catch (e) {}
+                    }
+                } else if (this.visionOsc) {
+                    try {
+                        this.visionGain.gain.linearRampToValueAtTime(0.0001, this.ctx.currentTime + 0.12);
+                        const oldOsc = this.visionOsc;
+                        setTimeout(() => { try { oldOsc.stop(); } catch (e) {} }, 150);
+                    } catch (e) {}
+                    this.visionOsc = null;
+                    this.visionGain = null;
+                }
+            }
+
+            startAmbient() {
+                if (this.ambientInterval) clearInterval(this.ambientInterval);
+                const droneNotes = [55, 65.41, 49, 58.27];
+                let step = 0;
+                this.ambientInterval = setInterval(() => {
+                    if (!this.muted && this.ctx && gameState === 'PLAYING') {
+                        const freq = droneNotes[step % droneNotes.length];
+                        this.playTone(freq, 'sine', 2.6, 0.045);
+                        step++;
+                    }
+                }, 3200);
+            }
+        }
+
+        const sound = new HorrorWhisperEngine();
+
+        /**
+         * STAN GRY, POZIOM, FIZYKA I RENDEROWANIE 2D
+         */
+        const canvas = document.getElementById('gameCanvas');
+        const ctx = canvas.getContext('2d');
+
+        function updateTouchVisibility() {
+            const touchEl = document.getElementById('touch-controls');
+            if (!touchEl) return;
+            const isTouchDevice = ('ontouchstart' in window) || (navigator.maxTouchPoints > 0) || window.innerWidth < 820;
+            if (gameState === 'PLAYING' && isTouchDevice) {
+                touchEl.classList.remove('hidden');
+            } else {
+                touchEl.classList.add('hidden');
+            }
+        }
+
+        function resizeCanvas() {
+            width = window.innerWidth || document.documentElement.clientWidth || 1024;
+            height = window.innerHeight || document.documentElement.clientHeight || 600;
+            canvas.width = width;
+            canvas.height = height;
+            updateTouchVisibility();
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        const keys = { left: false, right: false, up: false, vision: false };
+        let jumpPressedLock = false;
+
+        const GRAVITY = 0.54;
+        const FRICTION = 0.84;
+
+        let player = {};
+        let checkpoint = { x: 110, y: 420 };
+        let platforms = [];
+        let decorations = [];
+        let enemies = [];
+        let flyingEnemies = [];
+        let items = [];
+        let projectiles = [];
+        let particles = [];
+        let checkpoints = [];
+        let playerBarks = [];
+        let boss = null;
+        let bossIntroduced = false;
+        let exitDoor = null;
+
+        const PLAYER_HIT_QUOTES = [
+            "Ała! Chcieli mnie ukłuć strzykawką!",
+            "O nie, Xanax-Tox w białym kitlu!",
+            "Magiczna Miotło, chroń mnie!",
+            "Moja folia aluminiowa się rozmagnesowała!",
+            "Czemu ten diabeł ma klapki Kubota?!"
+        ];
+
+        const BROOM_SMASH_QUOTES = [
+            "ZAMECIONE MAGICZNĄ MIOTŁĄ!",
+            "WRACAJ DO PIEKŁA, DIABLE!",
+            "ZABIERZ TĘ STRZYKAWKĘ, BIAŁY KITLU!",
+            "ZABIERZ TEN ZMUTOWANY MOP!",
+            "MOC DREWNA I WŁOSIA!"
+        ];
+
+        const BOSS_HIT_QUOTES = [
+            "Ała! Czym ty mnie bijesz?!",
+            "Moje leki i strzykawki!",
+            "Zostaw mój stetoskop, Jasnowidzu!"
+        ];
+
+        function rectIntersect(a, b) {
+            return a.x < b.x + b.w &&
+                   a.x + a.w > b.x &&
+                   a.y < b.y + b.h &&
+                   a.y + a.h > b.y;
+        }
+
+        function spawnBark(x, y, text, color = '#fde047') {
+            playerBarks.push({ x, y, text, color, life: 130 });
+        }
+
+        function spawnParticles(x, y, color, count) {
+            for (let i = 0; i < count; i++) {
+                particles.push({
+                    x, y,
+                    vx: (Math.random() - 0.5) * 6,
+                    vy: (Math.random() - 0.8) * 6,
+                    size: 3 + Math.random() * 4,
+                    color,
+                    life: 20 + Math.random() * 18
+                });
+            }
+        }
+
+        function updateHUD() {
+            if (!player || typeof player.hp !== 'number') return;
+            const hpPct = Math.max(0, Math.round((player.hp / player.maxHp) * 100));
+            const visPct = Math.max(0, Math.round((player.visionEnergy / player.maxVisionEnergy) * 100));
+            document.getElementById('hp-bar').style.width = `${hpPct}%`;
+            document.getElementById('hp-text').textContent = `${hpPct}%`;
+            document.getElementById('vision-bar').style.width = `${visPct}%`;
+            document.getElementById('vision-text').textContent = `${visPct}%`;
+            document.getElementById('crystals-count').textContent = player.crystals;
+            document.getElementById('kills-count').textContent = player.kills;
+        }
+
+        function buildLevel() {
+            platforms = [];
+            decorations = [];
+            enemies = [];
+            flyingEnemies = [];
+            items = [];
+            projectiles = [];
+            particles = [];
+            checkpoints = [];
+            playerBarks = [];
+            floatingWhispers = [];
+
+            const groundY = 540;
+            const addPlat = (x, y, w, h, type = 'solid', label = '') => {
+                platforms.push({ x, y, w, h, type, label });
+            };
+
+            addPlat(0, groundY, 920, 200, 'solid');
+            addPlat(1060, groundY, 850, 200, 'solid');
+            addPlat(2060, groundY, 950, 200, 'solid');
+            addPlat(3160, groundY, 1750, 200, 'solid');
+
+            addPlat(0, -100, 5000, 140, 'solid');
+            addPlat(-60, 0, 60, 740, 'solid');
+            addPlat(4880, 0, 100, 740, 'solid');
+
+            addPlat(280, 430, 160, 24, 'solid');
+            addPlat(520, 340, 160, 24, 'solid');
+            addPlat(925, 470, 125, 24, 'astral', 'MOST JASNOWIDZA');
+
+            addPlat(1200, 410, 150, 24, 'solid');
+            addPlat(1440, 320, 160, 24, 'astral', 'WYMIAR MIOTŁY');
+            addPlat(1690, 250, 150, 24, 'solid');
+            addPlat(1925, 460, 125, 24, 'astral', 'PRZEJŚCIE');
+
+            addPlat(2250, 410, 170, 24, 'solid');
+            addPlat(2520, 320, 170, 24, 'astral', 'STRZYKAWKI STOP');
+            addPlat(2780, 410, 160, 24, 'solid');
+            addPlat(3025, 460, 125, 24, 'astral', 'SALA FINAŁOWA');
+
+            addPlat(3350, 420, 170, 24, 'solid');
+            addPlat(3620, 330, 170, 24, 'astral', 'SKOK NA GŁOWĘ!');
+            addPlat(3900, 420, 170, 24, 'solid');
+            addPlat(4180, 330, 170, 24, 'astral', 'WYMIAR MOCY');
+
+            decorations.push(
+                { x: 110, y: groundY - 48, type: 'bed' },
+                { x: 240, y: groundY - 125, type: 'sign', text: 'ODDZIAŁ ZAMKNIĘTY: UWAGA NA DIABŁY, MOPY I BIAŁE KITLE!' },
+                { x: 640, y: groundY - 115, type: 'sign', text: 'NACIŚNIJ [F] LUB KLIKNIJ, BY UŻYĆ MAGICZNEJ MIOTŁY 🧹' },
+                { x: 1120, y: groundY - 125, type: 'sign', text: 'STREFA OBOWIĄZKOWYCH ZASTRZYKÓW ZE STRZYKAWKI 💉' },
+                { x: 1550, y: groundY - 48, type: 'bed' },
+                { x: 2150, y: groundY - 125, type: 'sign', text: 'BIAŁE KITLE I ZMUTOWANE MOPY POLUJĄ NA JASNOWIDZA!' },
+                { x: 2660, y: groundY - 115, type: 'sign', text: 'ZAKAZ ZAMIATANIA DEMONÓW PO CISZY NOCNEJ' },
+                { x: 3220, y: groundY - 125, type: 'sign', text: 'GABINET MAGA XANAXARA' }
+            );
+
+            items.push(
+                { x: 350, y: 390, type: 'jelly', collected: false },
+                { x: 590, y: 300, type: 'foil', collected: false },
+                { x: 985, y: 430, type: 'jelly', collected: false },
+                { x: 1510, y: 280, type: 'foil', collected: false },
+                { x: 1760, y: 210, type: 'jelly', collected: false },
+                { x: 2330, y: 370, type: 'jelly', collected: false },
+                { x: 2600, y: 280, type: 'foil', collected: false },
+                { x: 3430, y: 380, type: 'foil', collected: false },
+                { x: 3980, y: 380, type: 'jelly', collected: false }
+            );
+
+            // Rogate diabły z widłami i Kubota, zmutowany mop, duchy oraz białe kitle ze strzykawkami
+            enemies.push(
+                { x: 540, y: groundY - 50, w: 38, h: 50, vx: 1.4, minX: 430, maxX: 860, type: 'devil', alive: true },
+                { x: 780, y: groundY - 52, w: 36, h: 52, vx: -1.3, minX: 500, maxX: 890, type: 'white_coat', alive: true, shootTimer: 40 },
+                { x: 1260, y: groundY - 52, w: 36, h: 52, vx: 1.5, minX: 1100, maxX: 1840, type: 'white_coat', alive: true, shootTimer: 15 },
+                { x: 1470, y: groundY - 48, w: 38, h: 48, vx: 1.5, minX: 1150, maxX: 1850, type: 'mutant_mop', alive: true },
+                { x: 1550, y: 230, w: 38, h: 46, vx: 1.2, minX: 1380, maxX: 1820, type: 'sheet_ghost', alive: true, baseY: 230, phase: 0 },
+                { x: 1680, y: groundY - 50, w: 38, h: 50, vx: -1.6, minX: 1200, maxX: 1870, type: 'devil', alive: true },
+                { x: 2260, y: groundY - 50, w: 38, h: 50, vx: 1.7, minX: 2100, maxX: 2940, type: 'devil', alive: true },
+                { x: 2390, y: groundY - 48, w: 38, h: 48, vx: -1.6, minX: 2120, maxX: 2920, type: 'mutant_mop', alive: true },
+                { x: 2560, y: groundY - 52, w: 36, h: 52, vx: -1.6, minX: 2150, maxX: 2960, type: 'white_coat', alive: true, shootTimer: 25 },
+                { x: 2650, y: 240, w: 38, h: 46, vx: -1.3, minX: 2400, maxX: 2900, type: 'sheet_ghost', alive: true, baseY: 240, phase: 2.0 },
+                { x: 2840, y: groundY - 52, w: 36, h: 52, vx: -1.5, minX: 2450, maxX: 2980, type: 'white_coat', alive: true, shootTimer: 70 }
+            );
+
+            checkpoints.push({
+                x: 3190,
+                y: groundY - 64,
+                activated: false,
+                zone: 'SALA MAGA XANAXARA (FINAŁ!)'
+            });
+
+            boss = {
+                x: 4100,
+                y: groundY - 82,
+                w: 56,
+                h: 82,
+                vx: -2.0,
+                minX: 3450,
+                maxX: 4520,
+                hp: 3,
+                maxHp: 3,
+                alive: true,
+                throwTimer: 0,
+                invulnTimer: 0
+            };
+
+            exitDoor = {
+                x: 4720,
+                y: groundY - 110,
+                w: 76,
+                h: 110
+            };
+        }
+
+        function resetPlayer(toCheckpoint = false) {
+            if (!toCheckpoint) {
+                checkpoint = { x: 110, y: 420 };
+                buildLevel();
+                document.getElementById('zone-title').textContent = 'OPUSZCZONY SZPITAL JASNOWIDZA';
+            } else {
+                projectiles = [];
+                flyingEnemies = [];
+                particles = [];
+                playerBarks = [];
+                floatingWhispers = [];
+                items.forEach(it => { it.collected = false; });
+                if (boss) {
+                    boss.alive = true;
+                    boss.hp = boss.maxHp;
+                    boss.x = 4100;
+                    boss.y = 540 - boss.h;
+                    boss.vx = -2.0;
+                    boss.throwTimer = 0;
+                    boss.invulnTimer = 0;
+                }
+            }
+
+            bossIntroduced = false;
+            document.getElementById('boss-hp-container').classList.add('hidden');
+            document.getElementById('psychiatrist-quote-banner').classList.add('hidden');
+            document.getElementById('story-toast').classList.add('hidden');
+
+            player = {
+                x: checkpoint.x,
+                y: checkpoint.y,
+                w: 34,
+                h: 50,
+                vx: 0,
+                vy: 0,
+                speed: 5.5,
+                jumpPower: -12.6,
+                jumpsLeft: 2,
+                grounded: false,
+                facing: 1,
+                hp: 100,
+                maxHp: 100,
+                visionEnergy: 100,
+                maxVisionEnergy: 100,
+                visionActive: false,
+                poisonTimer: 0,
+                invulnTimer: 0,
+                broomSwingTimer: 0,
+                broomCooldown: 0,
+                crystals: toCheckpoint && player && typeof player.crystals === 'number' ? player.crystals : 0,
+                kills: toCheckpoint && player && typeof player.kills === 'number' ? player.kills : 0,
+                walkAnim: 0
+            };
+
+            keys.left = false;
+            keys.right = false;
+            keys.up = false;
+            keys.vision = false;
+            jumpPressedLock = false;
+            camera.x = 0;
+            camera.y = 0;
+            camera.shake = 0;
+
+            canvas.classList.remove('poisoned-canvas');
+            document.getElementById('poison-indicator').classList.add('hidden');
+            updateHUD();
+        }
+
+        function damageBoss() {
+            if (!boss || !boss.alive || boss.invulnTimer > 0) return;
+            const quote = BOSS_HIT_QUOTES[3 - boss.hp] || "Moja żółta mana!";
+            boss.hp--;
+            boss.invulnTimer = 55;
+            boss.vx = player.x < boss.x ? 2.4 : -2.4;
+            camera.shake = 12;
+            sound.bossHit();
+            spawnParticles(boss.x + boss.w / 2, boss.y + 24, '#facc15', 26);
+            spawnBark(boss.x, boss.y - 25, `Xanaxar: "${quote}"`, '#fde047');
+            sound.speakWhisper(quote, 0.65);
+
+            if (boss.hp <= 0) {
+                boss.alive = false;
+                player.kills++;
+                document.getElementById('boss-hp-container').classList.add('hidden');
+                showStoryToast('💥 Xanaxar pokonany! Biegnij do wyjścia na prawo po finałowy zwrot akcji!', 4500);
+            }
+        }
+
+        function triggerBroomSwing() {
+            if (gameState !== 'PLAYING' || !player || player.broomCooldown > 0) return;
+
+            player.broomSwingTimer = 16;
+            player.broomCooldown = 22;
+            sound.broomSwing();
+
+            const reach = 74;
+            const swingBox = {
+                x: player.facing === 1 ? player.x + player.w - 6 : player.x - reach + 6,
+                y: player.y - 12,
+                w: reach,
+                h: player.h + 22
+            };
+
+            for (let i = 0; i < 12; i++) {
+                particles.push({
+                    x: swingBox.x + Math.random() * swingBox.w,
+                    y: swingBox.y + Math.random() * swingBox.h,
+                    vx: player.facing * (3 + Math.random() * 5),
+                    vy: (Math.random() - 0.5) * 5,
+                    size: 3 + Math.random() * 4,
+                    color: i % 2 === 0 ? '#facc15' : '#c084fc',
+                    life: 18 + Math.random() * 10
+                });
+            }
+
+            let hitSomething = false;
+
+            for (const en of enemies) {
+                if (!en.alive) continue;
+                if (rectIntersect(swingBox, en)) {
+                    en.alive = false;
+                    hitSomething = true;
+                    player.kills++;
+                    player.visionEnergy = Math.min(player.maxVisionEnergy, player.visionEnergy + 18);
+
+                    flyingEnemies.push({
+                        x: en.x,
+                        y: en.y,
+                        w: en.w,
+                        h: en.h,
+                        vx: player.facing * 11,
+                        vy: -11,
+                        rot: 0,
+                        vrot: player.facing * 0.28,
+                        type: en.type,
+                        life: 55
+                    });
+
+                    spawnParticles(en.x + en.w / 2, en.y + en.h / 2, '#facc15', 18);
+                    const quote = BROOM_SMASH_QUOTES[Math.floor(Math.random() * BROOM_SMASH_QUOTES.length)];
+                    spawnBark(en.x, en.y - 18, quote, '#fde047');
+                }
+            }
+
+            for (let i = projectiles.length - 1; i >= 0; i--) {
+                const p = projectiles[i];
+                const pBox = { x: p.x - 18, y: p.y - 14, w: 36, h: 28 };
+                if (rectIntersect(swingBox, pBox)) {
+                    projectiles.splice(i, 1);
+                    hitSomething = true;
+                    spawnParticles(p.x, p.y, '#4ade80', 12);
+                    spawnBark(p.x, p.y - 15, 'ODBIŁEŚ STRZYKAWKĘ MIOTŁĄ!', '#86efac');
+                }
+            }
+
+            if (boss && boss.alive && boss.invulnTimer <= 0 && rectIntersect(swingBox, boss)) {
+                hitSomething = true;
+                damageBoss();
+            }
+
+            if (hitSomething) {
+                camera.shake = 8;
+                sound.broomSmash();
+            }
+        }
+
+        function triggerGameOver(reason) {
+            gameState = 'GAMEOVER';
+            sound.setVisionHum(false);
+            if ('speechSynthesis' in window) {
+                try { window.speechSynthesis.cancel(); } catch (e) {}
+            }
+            canvas.classList.remove('poisoned-canvas');
+            document.getElementById('gameover-reason').textContent = reason;
+            document.getElementById('gameover-screen').classList.remove('hidden');
+            document.getElementById('hud').classList.add('hidden');
+            document.getElementById('desktop-hint').classList.add('hidden');
+            updateTouchVisibility();
+        }
+
+        function triggerVictory() {
+            gameState = 'VICTORY';
+            sound.setVisionHum(false);
+            sound.win();
+            canvas.classList.remove('poisoned-canvas');
+
+            document.getElementById('final-crystals').textContent = player.crystals;
+            document.getElementById('final-kills').textContent = player.kills;
+            let rank = 'Foliarz po Przebudzeniu';
+            if (player.kills >= 7) rank = 'Pogromca Diabłów i Szczotek Halinki';
+            else if (player.kills >= 4) rank = 'Jasnowidz z Korytarza';
+            document.getElementById('enlightenment-rank').textContent = rank;
+
+            document.getElementById('victory-screen').classList.remove('hidden');
+            document.getElementById('hud').classList.add('hidden');
+            document.getElementById('desktop-hint').classList.add('hidden');
+            updateTouchVisibility();
+        }
+
+        function applyDamage(dmg, toastMsg, isPoison = false, customBark = null) {
+            if (!player || player.invulnTimer > 0) return;
+            player.hp = Math.max(0, player.hp - dmg);
+            player.invulnTimer = 50;
+            camera.shake = 9;
+            sound.poisonHit();
+
+            if (isPoison) {
+                player.visionEnergy = Math.max(0, player.visionEnergy * 0.52);
+                player.poisonTimer = 220;
+                const bark = customBark || PLAYER_HIT_QUOTES[Math.floor(Math.random() * PLAYER_HIT_QUOTES.length)];
+                spawnBark(player.x, player.y - 25, bark, '#86efac');
+            } else {
+                spawnBark(player.x, player.y - 25, 'Auć! Użyj Magicznej Miotły [F]!', '#fda4af');
+            }
+
+            showStoryToast(toastMsg, 2600);
+
+            if (player.hp <= 0) {
+                triggerGameOver('Diabły i ludzie w białych kitlach Cię otoczyli i podali dawkę Xanax-Tox!');
+            }
+        }
+
+        function update() {
+            if (gameState !== 'PLAYING' || !player) return;
+
+            if (player.broomSwingTimer > 0) player.broomSwingTimer--;
+            if (player.broomCooldown > 0) player.broomCooldown--;
+
+            if (keys.vision && player.visionEnergy > 0) {
+                player.visionActive = true;
+                const drain = player.poisonTimer > 0 ? 0.55 : 0.28;
+                player.visionEnergy = Math.max(0, player.visionEnergy - drain);
+                sound.setVisionHum(true);
+                if (player.visionEnergy === 0) {
+                    player.visionActive = false;
+                    keys.vision = false;
+                    const vBtn = document.getElementById('btn-vision');
+                    if (vBtn) vBtn.classList.remove('active');
+                    sound.setVisionHum(false);
+                }
+            } else {
+                player.visionActive = false;
+                sound.setVisionHum(false);
+                if (player.visionEnergy < player.maxVisionEnergy) {
+                    player.visionEnergy = Math.min(player.maxVisionEnergy, player.visionEnergy + 0.22);
+                }
+            }
+
+            if (player.poisonTimer > 0) {
+                player.poisonTimer--;
+                if (!canvas.classList.contains('poisoned-canvas')) {
+                    canvas.classList.add('poisoned-canvas');
+                    document.getElementById('poison-indicator').classList.remove('hidden');
+                }
+                if (player.poisonTimer <= 0) {
+                    canvas.classList.remove('poisoned-canvas');
+                    document.getElementById('poison-indicator').classList.add('hidden');
+                    spawnBark(player.x, player.y - 25, 'Falowanie po Xanax-Tox minęło!', '#fde047');
+                }
+            }
+
+            if (player.invulnTimer > 0) player.invulnTimer--;
+
+            const speedMult = player.poisonTimer > 0 ? 0.85 : 1.0;
+            if (keys.left) {
+                player.vx = -player.speed * speedMult;
+                player.facing = -1;
+                player.walkAnim += 0.26;
+            } else if (keys.right) {
+                player.vx = player.speed * speedMult;
+                player.facing = 1;
+                player.walkAnim += 0.26;
+            } else {
+                player.vx *= FRICTION;
+                if (Math.abs(player.vx) < 0.1) player.vx = 0;
+                player.walkAnim = 0;
+            }
+
+            if (keys.up && !jumpPressedLock) {
+                if (player.grounded || player.jumpsLeft > 0) {
+                    const isDouble = !player.grounded;
+                    player.vy = isDouble ? player.jumpPower * 0.92 : player.jumpPower;
+                    player.grounded = false;
+                    player.jumpsLeft--;
+                    jumpPressedLock = true;
+                    sound.jump(isDouble);
+                    spawnParticles(player.x + player.w / 2, player.y + player.h, isDouble ? '#facc15' : '#94a3b8', 7);
+                }
+            }
+            if (!keys.up) {
+                jumpPressedLock = false;
+            }
+
+            player.vy += GRAVITY;
+            if (player.vy > 15) player.vy = 15;
+
+            player.x += player.vx;
+            for (const plat of platforms) {
+                if (plat.type === 'astral' && !player.visionActive) continue;
+                if (rectIntersect(player, plat)) {
+                    if (player.vx > 0) player.x = plat.x - player.w;
+                    else if (player.vx < 0) player.x = plat.x + plat.w;
+                    player.vx = 0;
+                }
+            }
+
+            player.y += player.vy;
+            player.grounded = false;
+            for (const plat of platforms) {
+                if (plat.type === 'astral' && !player.visionActive) continue;
+                if (rectIntersect(player, plat)) {
+                    if (player.vy > 0) {
+                        player.y = plat.y - player.h;
+                        player.vy = 0;
+                        player.grounded = true;
+                        player.jumpsLeft = 2;
+                    } else if (player.vy < 0) {
+                        player.y = plat.y + plat.h;
+                        player.vy = 0;
+                    }
+                }
+            }
+
+            // Bezpieczny powrót z przepaści
+            if (player.y > 750) {
+                player.hp -= 20;
+                camera.shake = 10;
+                sound.poisonHit();
+                if (player.hp <= 0) {
+                    triggerGameOver('Wpadłeś w otchłań korytarza i zabrakło Ci sił na ucieczkę...');
+                    return;
+                } else {
+                    player.x = checkpoint.x;
+                    player.y = checkpoint.y - 40;
+                    player.vx = 0;
+                    player.vy = 0;
+                    player.jumpsLeft = 2;
+                    spawnBark(player.x, player.y - 20, 'Magiczna
