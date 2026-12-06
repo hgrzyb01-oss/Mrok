@@ -1,4 +1,3 @@
-```html
 <!DOCTYPE html>
 <html lang="pl">
 <head>
@@ -8,7 +7,6 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Comic+Neue:wght@700&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
     <style>
-        /* Blokada przypadkowego przewijania i zaznaczania tekstu podczas gry na telefonie */
         * {
             box-sizing: border-box;
             user-select: none;
@@ -38,7 +36,6 @@
             height: 100%;
             touch-action: none;
         }
-        /* Halucynacje i działanie tabletek / zastrzyków */
         @keyframes dizzyTrip {
             0% { filter: hue-rotate(0deg) saturate(1.8); transform: scale(1) rotate(0deg); }
             25% { filter: hue-rotate(42deg) saturate(2.4) blur(0.8px); transform: scale(1.015) rotate(0.9deg); }
@@ -92,7 +89,6 @@
 
         <!-- KOMPAKTOWY GÓRNY HUD -->
         <header id="hud" class="hidden fixed top-1.5 left-1.5 right-1.5 pointer-events-none flex flex-wrap items-center justify-between gap-1.5 z-20 text-[11px] sm:text-xs">
-            <!-- Odporność, Trzecie Oko i status Xanax-Tox -->
             <div class="pointer-events-auto flex items-center gap-2 bg-slate-950/85 border border-purple-800/60 px-2.5 py-1 rounded-xl backdrop-blur-sm">
                 <div class="flex items-center gap-1" title="Odporność Jasnowidza">
                     <span>🧠</span>
@@ -111,7 +107,6 @@
                 <span id="poison-indicator" class="hidden font-meme font-bold text-amber-300 animate-pulse">💊 XANAX-TOX</span>
             </div>
 
-            <!-- Postęp, punkty i pasek bossa Xanaxara -->
             <div class="pointer-events-auto flex items-center gap-2 bg-slate-950/85 border border-slate-800/75 px-2.5 py-1 rounded-xl backdrop-blur-sm">
                 <span id="zone-title" class="font-gothic font-bold text-purple-300 hidden lg:inline">
                     OPUSZCZONY SZPITAL JASNOWIDZA
@@ -127,12 +122,11 @@
                 </div>
             </div>
 
-            <!-- Przyciski szeptów, wyciszenia, restartu i pomocy "?" -->
             <div class="pointer-events-auto flex items-center gap-1 relative">
                 <button id="whisper-now-btn" type="button" title="Wywołaj szept z zaświatów (G)" class="bg-slate-950/85 hover:bg-purple-950 border border-purple-700/60 text-purple-200 px-2 py-1 rounded-lg font-bold transition cursor-pointer">
                     👻 Szept
                 </button>
-                <button id="mute-btn" type="button" title="Wycisz audio, szepty i głos (M)" class="bg-slate-950/85 hover:bg-slate-800 border border-purple-700/50 text-purple-200 px-2 py-1 rounded-lg font-bold transition cursor-pointer">
+                <button id="mute-btn" type="button" title="Wycisz audio, szepty MP3 i głos (M)" class="bg-slate-950/85 hover:bg-slate-800 border border-purple-700/50 text-purple-200 px-2 py-1 rounded-lg font-bold transition cursor-pointer">
                     🔊
                 </button>
                 <button id="restart-hud-btn" type="button" title="Restartuj od punktu kontrolnego" class="bg-slate-950/85 hover:bg-rose-950 border border-slate-700/60 text-slate-200 px-2 py-1 rounded-lg font-bold transition cursor-pointer">
@@ -171,7 +165,7 @@
             [A/D] Ruch • [Spacja/W] Skok x2 • [F/X/Klik] Magiczna Miotła 🧹 • [E/Shift] Trzecie Oko 👁️ • [G] Szept
         </div>
 
-        <!-- PRZYCISKI DOTYKOWE NA TELEFON (WIELODOTYK + TOUCH-ACTION: NONE) -->
+        <!-- PRZYCISKI DOTYKOWE NA TELEFON -->
         <div id="touch-controls" class="hidden fixed bottom-3 left-0 right-0 px-3 flex justify-between items-end z-20 pointer-events-none">
             <div class="flex gap-2.5 pointer-events-auto">
                 <button id="btn-left" type="button" aria-label="W lewo" class="touch-btn w-13 h-13 sm:w-14 sm:h-14 px-3.5 py-3 rounded-2xl flex items-center justify-center text-xl text-white font-bold">
@@ -202,7 +196,7 @@
         <div id="start-screen" class="fixed inset-0 bg-slate-950/90 backdrop-blur-sm flex items-center justify-center p-3 z-30 overflow-y-auto">
             <div class="max-w-lg w-full my-auto bg-slate-900/95 border border-purple-700/80 rounded-2xl p-4 sm:p-5 shadow-2xl text-center">
                 <div class="inline-block px-2.5 py-0.5 rounded-full bg-yellow-950/90 border border-yellow-500/70 text-yellow-300 text-[10px] font-bold tracking-wider uppercase mb-1.5">
-                    Horror-Komedia • Szpital Psychiatryczny • Memy
+                    Horror-Komedia • Szpital Psychiatryczny • Szepty MP3
                 </div>
                 <h1 class="font-gothic text-lg sm:text-2xl font-black text-transparent bg-clip-text bg-gradient-to-r from-purple-300 via-amber-200 to-yellow-400 mb-2">
                     XANAXAR I SZPITAL JASNOWIDZA
@@ -222,7 +216,7 @@
                     <button id="start-btn" type="button" class="btn-gothic w-full sm:w-auto px-5 py-2.5 rounded-xl text-white font-gothic font-bold text-xs sm:text-sm tracking-wider cursor-pointer">
                         ZACZNIJ UCIECZKĘ
                     </button>
-                    <button id="download-html-start" type="button" title="Pobierz kompletny plik HTML, aby wrzucić go na GitHub Pages lub Netlify Drop" class="w-full sm:w-auto bg-slate-800 hover:bg-slate-700 border border-slate-600 px-3 py-2.5 rounded-xl text-slate-200 font-bold text-xs cursor-pointer transition">
+                    <button id="download-html-start" type="button" title="Pobierz kompletny plik HTML" class="w-full sm:w-auto bg-slate-800 hover:bg-slate-700 border border-slate-600 px-3 py-2.5 rounded-xl text-slate-200 font-bold text-xs cursor-pointer transition">
                         📥 Pobierz HTML pod link
                     </button>
                 </div>
@@ -318,9 +312,6 @@
     </div>
 
     <script>
-        /**
-         * SZEPTY, GŁOSY, DŹWIĘKI I GŁĘBOKI GŁOS OPĘTANEGO PSYCHIATRY XANAXARA
-         */
         const WHISPER_LINES = [
             "Oni są w ścianach...",
             "Płaska Ziemia to spisek gołębi...",
@@ -378,6 +369,11 @@
                 this.plVoice = null;
                 this.whisperIndex = 0;
                 this.lastPsychiatristVoiceAt = 0;
+
+                // Plik MP3 z szeptami (leży obok index.html)
+                this.mp3Whispers = new Audio('./szepty.mp3');
+                this.mp3Whispers.loop = true;
+                this.mp3Whispers.volume = 0.42;
             }
 
             init() {
@@ -391,11 +387,20 @@
                     if (this.ctx && this.ctx.state === 'suspended') {
                         this.ctx.resume().catch(() => {});
                     }
+                    if (!this.muted && this.mp3Whispers) {
+                        this.mp3Whispers.play().catch(() => {});
+                    }
                     this.loadPolishVoice();
                     this.startAmbient();
                     this.startSpectralChoir();
                     this.startWhispers();
                 } catch (e) {}
+            }
+
+            setDangerLevel(level) {
+                if (this.muted || !this.mp3Whispers) return;
+                const clamped = Math.max(0, Math.min(1, level));
+                this.mp3Whispers.volume = 0.28 + clamped * 0.55;
             }
 
             loadPolishVoice() {
@@ -414,6 +419,13 @@
 
             toggleMute() {
                 this.muted = !this.muted;
+                if (this.mp3Whispers) {
+                    if (this.muted) {
+                        this.mp3Whispers.pause();
+                    } else {
+                        this.mp3Whispers.play().catch(() => {});
+                    }
+                }
                 if (this.muted) {
                     if (this.visionGain && this.ctx) {
                         try {
@@ -556,8 +568,8 @@
 
                     const masterGain = this.ctx.createGain();
                     masterGain.gain.setValueAtTime(0.001, now);
-                    masterGain.gain.linearRampToValueAtTime(0.28, now + 0.45);
-                    masterGain.gain.setValueAtTime(0.24, now + Math.max(0.5, duration - 0.6));
+                    masterGain.gain.linearRampToValueAtTime(0.22, now + 0.45);
+                    masterGain.gain.setValueAtTime(0.18, now + Math.max(0.5, duration - 0.6));
                     masterGain.gain.exponentialRampToValueAtTime(0.001, now + duration);
 
                     if (panner) {
@@ -588,7 +600,7 @@
 
                     const masterGain = this.ctx.createGain();
                     masterGain.gain.setValueAtTime(0.001, now);
-                    masterGain.gain.linearRampToValueAtTime(0.055, now + 0.85);
+                    masterGain.gain.linearRampToValueAtTime(0.045, now + 0.85);
                     masterGain.gain.exponentialRampToValueAtTime(0.0008, now + dur);
 
                     const lfo = this.ctx.createOscillator();
@@ -634,6 +646,9 @@
                 });
 
                 if (this.muted) return;
+                if (this.mp3Whispers && this.mp3Whispers.paused) {
+                    this.mp3Whispers.play().catch(() => {});
+                }
                 this.playFormantWhisper(2.3);
 
                 if ('speechSynthesis' in window) {
@@ -644,7 +659,7 @@
                         if (this.plVoice) utter.voice = this.plVoice;
                         utter.pitch = pitchOverride !== null ? pitchOverride : (Math.random() > 0.5 ? 0.55 : 1.42);
                         utter.rate = 0.92;
-                        utter.volume = 0.82;
+                        utter.volume = 0.78;
                         window.speechSynthesis.speak(utter);
                     } catch (e) {}
                 }
@@ -761,7 +776,7 @@
                 this.ambientInterval = setInterval(() => {
                     if (!this.muted && this.ctx && gameState === 'PLAYING') {
                         const freq = droneNotes[step % droneNotes.length];
-                        this.playTone(freq, 'sine', 2.6, 0.045);
+                        this.playTone(freq, 'sine', 2.6, 0.04);
                         step++;
                     }
                 }, 3200);
@@ -770,9 +785,6 @@
 
         const sound = new HorrorWhisperEngine();
 
-        /**
-         * STAN GRY, POZIOM, FIZYKA I RENDEROWANIE 2D
-         */
         const canvas = document.getElementById('gameCanvas');
         const ctx = canvas.getContext('2d');
 
@@ -944,7 +956,6 @@
                 { x: 3980, y: 380, type: 'jelly', collected: false }
             );
 
-            // Rogate diabły z widłami i Kubota, zmutowany mop, duchy oraz białe kitle ze strzykawkami
             enemies.push(
                 { x: 540, y: groundY - 50, w: 38, h: 50, vx: 1.4, minX: 430, maxX: 860, type: 'devil', alive: true },
                 { x: 780, y: groundY - 52, w: 36, h: 52, vx: -1.3, minX: 500, maxX: 890, type: 'white_coat', alive: true, shootTimer: 40 },
@@ -1068,6 +1079,9 @@
             spawnParticles(boss.x + boss.w / 2, boss.y + 24, '#facc15', 26);
             spawnBark(boss.x, boss.y - 25, `Xanaxar: "${quote}"`, '#fde047');
             sound.speakWhisper(quote, 0.65);
+
+            document.getElementById('boss-hp-bar').style.width = `${Math.max(0, (boss.hp / boss.maxHp) * 100)}%`;
+            document.getElementById('boss-hp-text').textContent = `${Math.max(0, boss.hp)}/${boss.maxHp}`;
 
             if (boss.hp <= 0) {
                 boss.alive = false;
@@ -1326,4 +1340,566 @@
                     player.vx = 0;
                     player.vy = 0;
                     player.jumpsLeft = 2;
-                    spawnBark(player.x, player.y - 20, 'Magiczna
+                    spawnBark(player.x, player.y - 20, 'Magiczna Miotła wyciągnęła Cię z dziury! (-20%)', '#fde047');
+                    showStoryToast('⚠️ Użyj Trzeciego Oka [E], żeby widzieć ukryte mosty!', 2600);
+                }
+            }
+
+            // Przedmioty (żelki i folia aluminiowa)
+            for (const it of items) {
+                if (it.collected) continue;
+                const box = { x: it.x - 14, y: it.y - 14, w: 28, h: 28 };
+                if (rectIntersect(player, box)) {
+                    it.collected = true;
+                    player.crystals++;
+                    sound.collectCrystal();
+                    if (it.type === 'jelly') {
+                        player.hp = Math.min(player.maxHp, player.hp + 25);
+                        spawnParticles(it.x, it.y, '#f43f5e', 14);
+                        spawnBark(player.x, player.y - 20, '🍬 Żelki energii (+25% HP)!', '#fda4af');
+                    } else {
+                        player.visionEnergy = Math.min(player.maxVisionEnergy, player.visionEnergy + 40);
+                        player.poisonTimer = 0;
+                        canvas.classList.remove('poisoned-canvas');
+                        document.getElementById('poison-indicator').classList.add('hidden');
+                        spawnParticles(it.x, it.y, '#38bdf8', 14);
+                        spawnBark(player.x, player.y - 20, '🛡️ Czapka z folii — pełna moc Trzeciego Oka!', '#7dd3fc');
+                    }
+                }
+            }
+
+            // Punkty kontrolne
+            for (const cp of checkpoints) {
+                if (!cp.activated && Math.abs(player.x - cp.x) < 48) {
+                    cp.activated = true;
+                    checkpoint = { x: cp.x, y: cp.y - 10 };
+                    document.getElementById('zone-title').textContent = cp.zone;
+                    sound.checkpoint();
+                    spawnParticles(cp.x, cp.y, '#a855f7', 22);
+                    showStoryToast(`📍 Punkt kontrolny: ${cp.zone}`, 3000);
+                }
+            }
+
+            // Wrogowie + obliczanie bliskości zagrożenia dla szeptów MP3
+            let minEnemyDist = 9999;
+            for (const en of enemies) {
+                if (!en.alive) continue;
+                const dist = Math.hypot(en.x - player.x, en.y - player.y);
+                if (dist < minEnemyDist) minEnemyDist = dist;
+
+                en.x += en.vx;
+                if (en.x < en.minX || en.x > en.maxX) en.vx *= -1;
+
+                if (en.type === 'sheet_ghost') {
+                    en.phase = (en.phase || 0) + 0.06;
+                    en.y = en.baseY + Math.sin(en.phase) * 18;
+                }
+
+                // Białe kitle rzucają strzykawki
+                if (en.type === 'white_coat' && dist < 480) {
+                    en.shootTimer = (en.shootTimer || 60) - 1;
+                    if (en.shootTimer <= 0) {
+                        en.shootTimer = 95;
+                        const dir = player.x < en.x ? -1 : 1;
+                        projectiles.push({
+                            type: 'syringe',
+                            x: en.x + en.w / 2,
+                            y: en.y + 20,
+                            vx: dir * 5.6,
+                            vy: -0.35,
+                            life: 170
+                        });
+                        sound.throwPill();
+                    }
+                }
+
+                const canInteract = en.type !== 'sheet_ghost' || player.visionActive;
+                if (canInteract && rectIntersect(player, en)) {
+                    const isSyringe = en.type === 'white_coat';
+                    applyDamage(
+                        isSyringe ? 22 : 18,
+                        isSyringe ? '💉 Biały kitel trafił Cię ze strzykawki!' : '😈 Zderzenie z demonem korytarza!',
+                        isSyringe
+                    );
+                }
+            }
+
+            // Boss: Mag Xanaxar
+            if (boss && boss.alive) {
+                const bDist = Math.hypot(boss.x - player.x, boss.y - player.y);
+                if (bDist < minEnemyDist) minEnemyDist = bDist;
+
+                if (!bossIntroduced && bDist < 680) {
+                    bossIntroduced = true;
+                    document.getElementById('boss-hp-container').classList.remove('hidden');
+                    sound.speakPsychiatristLine(PSYCHIATRIST_LINE, true);
+                }
+
+                if (boss.invulnTimer > 0) boss.invulnTimer--;
+                boss.x += boss.vx;
+                if (boss.x < boss.minX || boss.x > boss.maxX) boss.vx *= -1;
+
+                if (bDist < 620) {
+                    boss.throwTimer++;
+                    if (boss.throwTimer >= 72) {
+                        boss.throwTimer = 0;
+                        const dir = player.x < boss.x ? -1 : 1;
+                        projectiles.push({
+                            type: 'pill',
+                            x: boss.x + boss.w / 2,
+                            y: boss.y + 28,
+                            vx: dir * (4.6 + Math.random() * 1.6),
+                            vy: -5.2,
+                            life: 210
+                        });
+                        sound.throwPill();
+                        if (Math.random() > 0.65) {
+                            sound.speakPsychiatristLine(PSYCHIATRIST_LINE, false);
+                        }
+                    }
+                }
+
+                if (rectIntersect(player, boss)) {
+                    applyDamage(25, '🩺 Mag Xanaxar próbował podać Ci końską dawkę!', true, 'Xanaxar: "Masz, to ci pomoże!"');
+                }
+            }
+
+            // Podbij głośność pliku szepty.mp3 proporcjonalnie do zagrożenia
+            sound.setDangerLevel(1 - minEnemyDist / 600);
+
+            // Pociski (strzykawki i tabletki Xanax-Tox)
+            for (let i = projectiles.length - 1; i >= 0; i--) {
+                const p = projectiles[i];
+                if (p.type === 'pill') p.vy += 0.24;
+                p.x += p.vx;
+                p.y += p.vy;
+                p.life--;
+                if (p.type === 'pill' && p.y > 532) {
+                    p.y = 532;
+                    p.vy = -4.5;
+                }
+                const pBox = { x: p.x - 10, y: p.y - 6, w: 20, h: 12 };
+                if (rectIntersect(player, pBox)) {
+                    projectiles.splice(i, 1);
+                    applyDamage(18, '💊 Trafienie Xanax-Toxem! Obraz faluje!', true);
+                    continue;
+                }
+                if (p.life <= 0) projectiles.splice(i, 1);
+            }
+
+            // Odlatujący zmieceni wrogowie
+            for (let i = flyingEnemies.length - 1; i >= 0; i--) {
+                const fe = flyingEnemies[i];
+                fe.x += fe.vx;
+                fe.y += fe.vy;
+                fe.vy += 0.45;
+                fe.rot += fe.vrot;
+                fe.life--;
+                if (fe.life <= 0) flyingEnemies.splice(i, 1);
+            }
+
+            // Cząsteczki, dymki i unoszące się szepty
+            for (let i = particles.length - 1; i >= 0; i--) {
+                const pt = particles[i];
+                pt.x += pt.vx;
+                pt.y += pt.vy;
+                pt.life--;
+                if (pt.life <= 0) particles.splice(i, 1);
+            }
+            for (let i = playerBarks.length - 1; i >= 0; i--) {
+                playerBarks[i].y -= 0.45;
+                playerBarks[i].life--;
+                if (playerBarks[i].life <= 0) playerBarks.splice(i, 1);
+            }
+            for (let i = floatingWhispers.length - 1; i >= 0; i--) {
+                const fw = floatingWhispers[i];
+                fw.x += fw.vx;
+                fw.y += fw.vy;
+                fw.life--;
+                if (fw.life <= 0) floatingWhispers.splice(i, 1);
+            }
+
+            // Drzwi wyjściowe po pokonaniu Xanaxara
+            if (exitDoor && (!boss || !boss.alive) && rectIntersect(player, exitDoor)) {
+                triggerVictory();
+                return;
+            }
+
+            // Kamera
+            const targetCamX = Math.max(0, Math.min(4880 - width, player.x - width * 0.35));
+            camera.x += (targetCamX - camera.x) * 0.12;
+            if (camera.shake > 0) camera.shake *= 0.85;
+
+            updateHUD();
+        }
+
+        function draw() {
+            ctx.clearRect(0, 0, width, height);
+
+            // Tło szpitalnego korytarza
+            ctx.fillStyle = player.visionActive ? '#0c1326' : '#08090f';
+            ctx.fillRect(0, 0, width, height);
+
+            const shakeX = camera.shake > 0.3 ? (Math.random() - 0.5) * camera.shake : 0;
+            const shakeY = camera.shake > 0.3 ? (Math.random() - 0.5) * camera.shake : 0;
+
+            ctx.save();
+            ctx.translate(-camera.x + shakeX, -camera.y + shakeY);
+
+            // Okna z kratami i lampy jarzeniowe w tle
+            for (let wx = 160; wx < 4800; wx += 420) {
+                ctx.fillStyle = player.visionActive ? '#172554' : '#111625';
+                ctx.fillRect(wx, 140, 96, 130);
+                ctx.strokeStyle = '#334155';
+                ctx.lineWidth = 3;
+                for (let bx = wx + 20; bx < wx + 96; bx += 24) {
+                    ctx.beginPath();
+                    ctx.moveTo(bx, 140);
+                    ctx.lineTo(bx, 270);
+                    ctx.stroke();
+                }
+            }
+
+            // Dekoracje (łóżka i tabliczki memiczne)
+            for (const dec of decorations) {
+                if (dec.type === 'bed') {
+                    ctx.fillStyle = '#475569';
+                    ctx.fillRect(dec.x, dec.y + 22, 84, 10);
+                    ctx.fillRect(dec.x + 4, dec.y + 10, 6, 38);
+                    ctx.fillRect(dec.x + 74, dec.y + 18, 6, 30);
+                    ctx.fillStyle = '#e2e8f0';
+                    ctx.fillRect(dec.x + 10, dec.y + 15, 64, 8);
+                } else if (dec.type === 'sign') {
+                    ctx.fillStyle = 'rgba(15, 23, 42, 0.85)';
+                    ctx.fillRect(dec.x - 10, dec.y - 16, dec.text.length * 6.4 + 20, 24);
+                    ctx.strokeStyle = '#6b21a8';
+                    ctx.strokeRect(dec.x - 10, dec.y - 16, dec.text.length * 6.4 + 20, 24);
+                    ctx.fillStyle = '#e9d5ff';
+                    ctx.font = 'bold 11px Inter, sans-serif';
+                    ctx.fillText(dec.text, dec.x, dec.y);
+                }
+            }
+
+            // Platformy i ukryte mosty Jasnowidza
+            for (const plat of platforms) {
+                if (plat.y < 0 || plat.x < 0 || plat.x > 4850) continue;
+                if (plat.type === 'astral') {
+                    if (!player.visionActive) continue;
+                    ctx.fillStyle = 'rgba(168, 85, 247, 0.35)';
+                    ctx.fillRect(plat.x, plat.y, plat.w, plat.h);
+                    ctx.strokeStyle = '#facc15';
+                    ctx.lineWidth = 2;
+                    ctx.strokeRect(plat.x, plat.y, plat.w, plat.h);
+                    if (plat.label) {
+                        ctx.fillStyle = '#fde047';
+                        ctx.font = 'bold 10px Inter, sans-serif';
+                        ctx.fillText(plat.label, plat.x + 8, plat.y - 5);
+                    }
+                } else {
+                    ctx.fillStyle = '#1e293b';
+                    ctx.fillRect(plat.x, plat.y, plat.w, plat.h);
+                    ctx.fillStyle = '#475569';
+                    ctx.fillRect(plat.x, plat.y, plat.w, 4);
+                }
+            }
+
+            // Punkt kontrolny
+            for (const cp of checkpoints) {
+                ctx.fillStyle = cp.activated ? '#a855f7' : '#475569';
+                ctx.fillRect(cp.x, cp.y, 8, 64);
+                ctx.fillStyle = cp.activated ? '#facc15' : '#94a3b8';
+                ctx.beginPath();
+                ctx.arc(cp.x + 4, cp.y, 10, 0, Math.PI * 2);
+                ctx.fill();
+            }
+
+            // Drzwi wyjściowe
+            if (exitDoor) {
+                const open = !boss || !boss.alive;
+                ctx.fillStyle = open ? '#16a34a' : '#7f1d1d';
+                ctx.fillRect(exitDoor.x, exitDoor.y, exitDoor.w, exitDoor.h);
+                ctx.strokeStyle = '#facc15';
+                ctx.lineWidth = 3;
+                ctx.strokeRect(exitDoor.x, exitDoor.y, exitDoor.w, exitDoor.h);
+                ctx.fillStyle = '#ffffff';
+                ctx.font = 'bold 11px Inter, sans-serif';
+                ctx.fillText(open ? 'WYJŚCIE' : 'ZAMKNIĘTE', exitDoor.x + 8, exitDoor.y - 8);
+            }
+
+            // Przedmioty
+            for (const it of items) {
+                if (it.collected) continue;
+                ctx.font = '20px sans-serif';
+                ctx.fillText(it.type === 'jelly' ? '🍬' : '🛡️', it.x - 10, it.y + 7);
+            }
+
+            // Wrogowie
+            for (const en of enemies) {
+                if (!en.alive) continue;
+                if (en.type === 'sheet_ghost' && !player.visionActive) continue;
+                drawEntity(en.x, en.y, en.w, en.h, en.type);
+            }
+
+            // Odlatujący wrogowie po ciosie miotłą
+            for (const fe of flyingEnemies) {
+                ctx.save();
+                ctx.translate(fe.x + fe.w / 2, fe.y + fe.h / 2);
+                ctx.rotate(fe.rot);
+                drawEntity(-fe.w / 2, -fe.h / 2, fe.w, fe.h, fe.type);
+                ctx.restore();
+            }
+
+            // Boss: Mag Xanaxar
+            if (boss && boss.alive) {
+                ctx.save();
+                if (boss.invulnTimer > 0 && Math.floor(boss.invulnTimer / 4) % 2 === 0) ctx.globalAlpha = 0.45;
+                const floatY = boss.y + Math.sin(Date.now() * 0.008) * 5;
+                ctx.fillStyle = '#581c87';
+                ctx.beginPath();
+                ctx.moveTo(boss.x + boss.w / 2, floatY);
+                ctx.lineTo(boss.x + boss.w, floatY + boss.h);
+                ctx.lineTo(boss.x, floatY + boss.h);
+                ctx.closePath();
+                ctx.fill();
+                ctx.strokeStyle = '#facc15';
+                ctx.lineWidth = 2;
+                ctx.stroke();
+
+                ctx.fillStyle = '#fef08a';
+                ctx.fillRect(boss.x + 17, floatY + 24, 7, 5);
+                ctx.fillRect(boss.x + 32, floatY + 24, 7, 5);
+                ctx.font = 'bold 11px Inter, sans-serif';
+                ctx.fillStyle = '#fde047';
+                ctx.fillText('MAG XANAXAR', boss.x - 12, floatY - 10);
+                ctx.restore();
+            }
+
+            // Pociski (strzykawki i tabletki)
+            for (const p of projectiles) {
+                if (p.type === 'syringe') {
+                    ctx.fillStyle = '#4ade80';
+                    ctx.fillRect(p.x - 11, p.y - 3, 18, 6);
+                    ctx.fillStyle = '#f8fafc';
+                    ctx.fillRect(p.x + 7, p.y - 1, 9, 2);
+                } else {
+                    ctx.fillStyle = '#facc15';
+                    ctx.fillRect(p.x - 7, p.y - 4, 7, 8);
+                    ctx.fillStyle = '#ffffff';
+                    ctx.fillRect(p.x, p.y - 4, 7, 8);
+                }
+            }
+
+            // Gracz (Jasnowidz z Magiczną Miotłą)
+            if (player && typeof player.x === 'number') {
+                ctx.save();
+                if (player.invulnTimer > 0 && Math.floor(player.invulnTimer / 4) % 2 === 0) ctx.globalAlpha = 0.45;
+                ctx.fillStyle = '#4c1d95';
+                ctx.fillRect(player.x, player.y, player.w, player.h);
+                // Czapka z folii aluminiowej
+                ctx.fillStyle = '#cbd5e1';
+                ctx.beginPath();
+                ctx.moveTo(player.x, player.y + 4);
+                ctx.lineTo(player.x + player.w / 2, player.y - 10);
+                ctx.lineTo(player.x + player.w, player.y + 4);
+                ctx.closePath();
+                ctx.fill();
+                // Świecące oczy Jasnowidza
+                ctx.fillStyle = player.visionActive ? '#38bdf8' : '#fde047';
+                ctx.fillRect(player.facing === 1 ? player.x + 20 : player.x + 6, player.y + 12, 7, 5);
+
+                // Magiczna Miotła
+                const broomX = player.facing === 1 ? player.x + player.w - 2 : player.x - 28;
+                ctx.fillStyle = '#92400e';
+                ctx.fillRect(broomX, player.y + 26, 30, 4);
+                ctx.fillStyle = '#facc15';
+                ctx.fillRect(player.facing === 1 ? broomX + 24 : broomX - 8, player.y + 21, 11, 14);
+
+                if (player.broomSwingTimer > 0) {
+                    ctx.strokeStyle = 'rgba(250, 204, 21, 0.9)';
+                    ctx.lineWidth = 5;
+                    ctx.beginPath();
+                    const arcX = player.facing === 1 ? player.x + player.w + 20 : player.x - 20;
+                    ctx.arc(arcX, player.y + 25, 38, -1.15, 1.15, player.facing === -1);
+                    ctx.stroke();
+                }
+                ctx.restore();
+            }
+
+            // Cząsteczki, dymki dialogowe i szepty unoszące się w powietrzu
+            for (const pt of particles) {
+                ctx.fillStyle = pt.color;
+                ctx.fillRect(pt.x, pt.y, pt.size, pt.size);
+            }
+            for (const bark of playerBarks) {
+                ctx.font = 'bold 12px "Comic Neue", sans-serif';
+                ctx.fillStyle = bark.color;
+                ctx.fillText(bark.text, bark.x - 20, bark.y);
+            }
+            for (const fw of floatingWhispers) {
+                ctx.save();
+                ctx.globalAlpha = Math.max(0, fw.life / fw.maxLife) * 0.75;
+                ctx.font = 'italic 13px Cinzel, serif';
+                ctx.fillStyle = '#d8b4fe';
+                ctx.fillText(fw.text, fw.x, fw.y);
+                ctx.restore();
+            }
+
+            ctx.restore();
+
+            if (player && player.visionActive) {
+                ctx.strokeStyle = 'rgba(192, 132, 252, 0.55)';
+                ctx.lineWidth = 10;
+                ctx.strokeRect(0, 0, width, height);
+            }
+        }
+
+        function drawEntity(x, y, w, h, type) {
+            if (type === 'devil') {
+                ctx.fillStyle = '#b91c1c';
+                ctx.fillRect(x, y + 8, w, h - 8);
+                ctx.fillStyle = '#fef08a';
+                ctx.beginPath();
+                ctx.moveTo(x + 4, y + 8);
+                ctx.lineTo(x + 9, y - 4);
+                ctx.lineTo(x + 14, y + 8);
+                ctx.moveTo(x + 22, y + 8);
+                ctx.lineTo(x + 27, y - 4);
+                ctx.lineTo(x + 32, y + 8);
+                ctx.fill();
+                // Klapki Kubota
+                ctx.fillStyle = '#38bdf8';
+                ctx.fillRect(x + 2, y + h - 5, 13, 5);
+                ctx.fillRect(x + 22, y + h - 5, 13, 5);
+            } else if (type === 'white_coat') {
+                ctx.fillStyle = '#f8fafc';
+                ctx.fillRect(x, y, w, h);
+                ctx.fillStyle = '#0f172a';
+                ctx.fillRect(x + 8, y + 11, 5, 4);
+                ctx.fillRect(x + 22, y + 11, 5, 4);
+                ctx.fillStyle = '#22c55e';
+                ctx.fillRect(x - 10, y + 23, 22, 6);
+            } else if (type === 'mutant_mop') {
+                ctx.fillStyle = '#78350f';
+                ctx.fillRect(x + w / 2 - 3, y, 6, h - 14);
+                ctx.fillStyle = '#a855f7';
+                ctx.fillRect(x + 2, y + h - 16, w - 4, 16);
+                ctx.fillStyle = '#facc15';
+                ctx.fillRect(x + 10, y + h - 12, 5, 4);
+                ctx.fillRect(x + 22, y + h - 12, 5, 4);
+            } else if (type === 'sheet_ghost') {
+                ctx.fillStyle = 'rgba(226, 232, 240, 0.72)';
+                ctx.beginPath();
+                ctx.arc(x + w / 2, y + 18, 17, Math.PI, 0);
+                ctx.lineTo(x + w - 2, y + h);
+                ctx.lineTo(x + 2, y + h);
+                ctx.closePath();
+                ctx.fill();
+            }
+        }
+
+        function gameLoop() {
+            update();
+            draw();
+            requestAnimationFrame(gameLoop);
+        }
+
+        // Sterowanie klawiaturą
+        window.addEventListener('keydown', e => {
+            if (['ArrowLeft', 'KeyA'].includes(e.code)) keys.left = true;
+            if (['ArrowRight', 'KeyD'].includes(e.code)) keys.right = true;
+            if (['ArrowUp', 'KeyW', 'Space'].includes(e.code)) keys.up = true;
+            if (['KeyE', 'ShiftLeft', 'ShiftRight'].includes(e.code)) keys.vision = true;
+            if (['KeyF', 'KeyX'].includes(e.code)) triggerBroomSwing();
+            if (e.code === 'KeyG' && gameState === 'PLAYING') {
+                sound.init();
+                sound.triggerNextWhisper();
+            }
+            if (e.code === 'KeyM') {
+                const muted = sound.toggleMute();
+                document.getElementById('mute-btn').textContent = muted ? '🔇' : '🔊';
+            }
+        });
+
+        window.addEventListener('keyup', e => {
+            if (['ArrowLeft', 'KeyA'].includes(e.code)) keys.left = false;
+            if (['ArrowRight', 'KeyD'].includes(e.code)) keys.right = false;
+            if (['ArrowUp', 'KeyW', 'Space'].includes(e.code)) keys.up = false;
+            if (['KeyE', 'ShiftLeft', 'ShiftRight'].includes(e.code)) keys.vision = false;
+        });
+
+        canvas.addEventListener('mousedown', e => {
+            if (e.button === 0 && gameState === 'PLAYING') triggerBroomSwing();
+        });
+
+        // Przyciski dotykowe na telefon
+        function bindHoldBtn(id, onDown, onUp) {
+            const el = document.getElementById(id);
+            if (!el) return;
+            el.addEventListener('touchstart', e => {
+                e.preventDefault();
+                el.classList.add('active');
+                onDown();
+            });
+            el.addEventListener('touchend', e => {
+                e.preventDefault();
+                el.classList.remove('active');
+                if (onUp) onUp();
+            });
+        }
+
+        bindHoldBtn('btn-left', () => { keys.left = true; }, () => { keys.left = false; });
+        bindHoldBtn('btn-right', () => { keys.right = true; }, () => { keys.right = false; });
+        bindHoldBtn('btn-jump', () => { keys.up = true; }, () => { keys.up = false; });
+        bindHoldBtn('btn-vision', () => { keys.vision = true; }, () => { keys.vision = false; });
+        bindHoldBtn('btn-broom', () => { triggerBroomSwing(); }, null);
+
+        // Przyciski interfejsu
+        function startGame(fromCheckpoint = false) {
+            sound.init();
+            resetPlayer(fromCheckpoint);
+            gameState = 'PLAYING';
+            document.getElementById('start-screen').classList.add('hidden');
+            document.getElementById('gameover-screen').classList.add('hidden');
+            document.getElementById('victory-screen').classList.add('hidden');
+            document.getElementById('hud').classList.remove('hidden');
+            document.getElementById('desktop-hint').classList.remove('hidden');
+            updateTouchVisibility();
+            sound.triggerNextWhisper();
+        }
+
+        document.getElementById('start-btn').addEventListener('click', () => startGame(false));
+        document.getElementById('retry-checkpoint-btn').addEventListener('click', () => startGame(true));
+        document.getElementById('retry-full-btn').addEventListener('click', () => startGame(false));
+        document.getElementById('play-again-btn').addEventListener('click', () => startGame(false));
+        document.getElementById('restart-hud-btn').addEventListener('click', () => startGame(true));
+
+        document.getElementById('whisper-now-btn').addEventListener('click', () => {
+            sound.init();
+            sound.triggerNextWhisper();
+        });
+
+        document.getElementById('mute-btn').addEventListener('click', () => {
+            sound.init();
+            const muted = sound.toggleMute();
+            document.getElementById('mute-btn').textContent = muted ? '🔇' : '🔊';
+        });
+
+        document.getElementById('help-toggle-btn').addEventListener('click', () => {
+            document.getElementById('help-popover').classList.toggle('hidden');
+        });
+
+        function downloadSelfHtml() {
+            const blob = new Blob(['<!DOCTYPE html>\n' + document.documentElement.outerHTML], { type: 'text/html;charset=utf-8' });
+            const a = document.createElement('a');
+            a.href = URL.createObjectURL(blob);
+            a.download = 'index.html';
+            a.click();
+        }
+        document.getElementById('download-html-start').addEventListener('click', downloadSelfHtml);
+        document.getElementById('download-html-win').addEventListener('click', downloadSelfHtml);
+
+        buildLevel();
+        gameLoop();
+    </script>
+</body>
+</html>
