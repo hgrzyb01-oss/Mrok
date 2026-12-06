@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Xanaxar — Szpital i Parking Pacjenta</title>
+    <title>Xanaxar — Szpital, Parking i Kierownik Rejonowy</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Comic+Neue:wght@700&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
     <style>
@@ -104,12 +104,15 @@
                     </div>
                     <span id="vision-text" class="font-bold text-amber-300 tabular-nums">100%</span>
                 </div>
+                <span id="gun-badge" class="hidden bg-amber-950/90 border border-amber-400/70 text-amber-200 px-1.5 py-0.5 rounded font-extrabold">
+                    🔫 PISTOLET
+                </span>
                 <span id="poison-indicator" class="hidden font-meme font-bold text-amber-300 animate-pulse">💊 XANAX-TOX</span>
             </div>
 
             <div class="pointer-events-auto flex items-center gap-2 bg-slate-950/85 border border-slate-800/75 px-2.5 py-1 rounded-xl backdrop-blur-sm">
                 <span id="level-badge" class="bg-purple-900/90 border border-purple-400/60 text-amber-200 px-1.5 py-0.5 rounded font-extrabold">
-                    POZIOM 1/2
+                    POZIOM 1/3
                 </span>
                 <span id="zone-title" class="font-gothic font-bold text-purple-300 hidden lg:inline">
                     ODDZIAŁ PACJENTA • SZPITAL XANAXARA
@@ -141,9 +144,9 @@
                 <div id="help-popover" class="hidden fixed top-11 right-2 w-64 bg-slate-950/95 border border-purple-700/80 text-slate-200 p-2.5 rounded-xl shadow-2xl text-[11px] leading-snug backdrop-blur-md z-40">
                     <div><strong class="text-white">A / D lub ◄ / ►:</strong> Bieg pacjenta</div>
                     <div><strong class="text-white">W / ▲ / Spacja:</strong> Podwójny skok</div>
-                    <div><strong class="text-yellow-300">F / X / Lewy Klik:</strong> Miotła pacjenta (zmiata wrogów, ochroniarzy, gołębie i odbija pociski)</div>
-                    <div><strong class="text-amber-300">E / Shift:</strong> Trzecie Oko (ukryte mosty i zjawy)</div>
-                    <div><strong class="text-purple-300">G:</strong> Szept • <strong class="text-purple-300">M:</strong> Wycisz</div>
+                    <div><strong class="text-yellow-300">F / X / Lewy Klik:</strong> Miotła pacjenta (zmiata i odbija pociski)</div>
+                    <div><strong class="text-amber-300">R / Enter:</strong> Strzał z zawiniętego pistoletu ochroniarza (Poziom 3)</div>
+                    <div><strong class="text-amber-300">E / Shift:</strong> Trzecie Oko • <strong class="text-purple-300">G:</strong> Szept • <strong class="text-purple-300">M:</strong> Wycisz</div>
                 </div>
             </div>
         </header>
@@ -165,7 +168,7 @@
 
         <!-- Kompaktowa podpowiedź na ekranach desktopowych -->
         <div id="desktop-hint" class="hidden sm:block fixed bottom-1.5 left-2 bg-slate-950/65 border border-slate-800/60 text-slate-300/90 px-2 py-0.5 rounded-lg text-[11px] pointer-events-none z-10">
-            [A/D] Ruch • [Spacja/W] Skok x2 • [F/X/Klik] Miotła 🧹 • [E/Shift] Trzecie Oko 👁️ • [G] Szept
+            [A/D] Ruch • [Spacja/W] Skok x2 • [F/X/Klik] Miotła 🧹 • [R/Enter] Pistolet 🔫 • [E] Trzecie Oko 👁️
         </div>
 
         <!-- PRZYCISKI DOTYKOWE NA TELEFON -->
@@ -179,7 +182,11 @@
                 </button>
             </div>
 
-            <div class="flex gap-2 items-end pointer-events-auto">
+            <div class="flex gap-1.5 sm:gap-2 items-end pointer-events-auto">
+                <button id="btn-gun" type="button" aria-label="Pistolet ochroniarza" class="hidden touch-btn px-2.5 py-2 h-13 sm:h-14 rounded-2xl flex-col items-center justify-center text-rose-300 font-bold border-rose-400/75">
+                    <span class="text-base leading-none">🔫</span>
+                    <span class="text-[9px] uppercase tracking-wide mt-0.5">STRZAŁ</span>
+                </button>
                 <button id="btn-vision" type="button" aria-label="Wizja — Trzecie Oko" class="touch-btn px-2.5 py-2 h-13 sm:h-14 rounded-2xl flex flex-col items-center justify-center text-amber-300 font-bold border-amber-400/60">
                     <span class="text-base leading-none">👁️</span>
                     <span class="text-[9px] uppercase tracking-wide mt-0.5">WIZJA</span>
@@ -199,49 +206,53 @@
         <div id="start-screen" class="fixed inset-0 bg-slate-950/90 backdrop-blur-sm flex items-center justify-center p-3 z-30 overflow-y-auto">
             <div class="max-w-lg w-full my-auto bg-slate-900/95 border border-purple-700/80 rounded-2xl p-4 sm:p-5 shadow-2xl text-center">
                 <div class="inline-block px-2.5 py-0.5 rounded-full bg-yellow-950/90 border border-yellow-500/70 text-yellow-300 text-[10px] font-bold tracking-wider uppercase mb-1.5">
-                    2 Pełne Poziomy • Pacjent vs Psychiatra Xanaxar & Parking
+                    3 Pełne Poziomy • Szpital, Parking & Biedronka
                 </div>
                 <h1 class="font-gothic text-lg sm:text-2xl font-black text-transparent bg-clip-text bg-gradient-to-r from-purple-300 via-amber-200 to-yellow-400 mb-2">
-                    XANAXAR — SZPITAL I PARKING PACJENTA
+                    XANAXAR — SZPITAL, PARKING I KIEROWNIK REJONOWY
                 </h1>
                 <p class="text-slate-200 text-xs sm:text-[13px] leading-relaxed mb-3 bg-slate-950/75 p-2.5 rounded-xl border border-purple-900/60">
-                    <strong class="text-amber-300">Poziom 1:</strong> Jako <strong class="text-sky-300">pacjent</strong> uciekasz z oddziału przed diabłami, mopami, białymi kitlami i opętanym psychiatrą <strong class="text-fuchsia-400">Magiem Xanaxarem</strong>.<br>
-                    <strong class="text-amber-300">Poziom 2:</strong> Wybiegasz na nocny <strong class="text-emerald-300">parking szpitalny</strong>, gdzie drogę do bramy blokują <strong class="text-blue-300">ochroniarze</strong> oraz <strong class="text-yellow-300">gadające gołębie</strong>!
+                    <strong class="text-amber-300">Poziom 1:</strong> Jako <strong class="text-sky-300">pacjent</strong> uciekasz przed diabłami, mopami, białymi kitlami i psychiatrą <strong class="text-fuchsia-400">Magiem Xanaxarem</strong>.<br>
+                    <strong class="text-amber-300">Poziom 2:</strong> Walczysz na <strong class="text-emerald-300">parkingu</strong> z ochroniarzami i gadającymi gołębiami i <strong>zawijasz pistolet ochroniarza</strong>.<br>
+                    <strong class="text-yellow-300">Poziom 3:</strong> Wbijasz do <strong class="text-yellow-400">Biedronki</strong> i idziesz załatwić <strong class="text-rose-400">Kierownika Rejonowego</strong>!
                 </p>
 
                 <div class="grid grid-cols-2 gap-2 text-left bg-slate-950/80 p-2.5 rounded-xl border border-slate-800 mb-3.5 text-[11px] sm:text-xs">
-                    <div><strong class="text-yellow-300">🧹 Miotła (F/X/Klik):</strong> <span class="text-slate-400">Zmiata wrogów, ochroniarzy i gołębie.</span></div>
-                    <div><strong class="text-white">🦘 Ruch i Skok x2:</strong> <span class="text-slate-400">A/D + Spacja/W lub dotyk.</span></div>
-                    <div><strong class="text-amber-300">👁️ Trzecie Oko (E):</strong> <span class="text-slate-400">Odsłania ukryte mosty i zjawy.</span></div>
-                    <div><strong class="text-emerald-300">🕊️ Gołębie i Ochrona:</strong> <span class="text-slate-400">Czekają na parkingu po wyjściu!</span></div>
+                    <div><strong class="text-yellow-300">🧹 Miotła (F/X/Klik):</strong> <span class="text-slate-400">Zmiata wrogów i odbija pociski.</span></div>
+                    <div><strong class="text-rose-300">🔫 Pistolet (R/Enter):</strong> <span class="text-slate-400">Zawinięty ochroniarzowi — od Poziomu 3.</span></div>
+                    <div><strong class="text-amber-300">👁️ Trzecie Oko (E):</strong> <span class="text-slate-400">Odsłania ukryte półki i zjawy.</span></div>
+                    <div><strong class="text-emerald-300">🛒 Kierownik Rejonowy:</strong> <span class="text-slate-400">Boss na końcu alejek w Biedronce!</span></div>
                 </div>
 
-                <div class="flex flex-col sm:flex-row gap-2 justify-center items-center">
-                    <button id="start-btn" type="button" class="btn-gothic w-full sm:w-auto px-5 py-2.5 rounded-xl text-white font-gothic font-bold text-xs sm:text-sm tracking-wider cursor-pointer">
-                        ZACZNIJ POZIOM 1 (SZPITAL)
+                <div class="flex flex-wrap gap-2 justify-center items-center">
+                    <button id="start-btn" type="button" class="btn-gothic px-4 py-2.5 rounded-xl text-white font-gothic font-bold text-xs tracking-wider cursor-pointer">
+                        POZIOM 1 (SZPITAL)
                     </button>
-                    <button id="start-lvl2-btn" type="button" class="w-full sm:w-auto bg-emerald-950 hover:bg-emerald-900 border border-emerald-500/70 px-3.5 py-2.5 rounded-xl text-emerald-200 font-bold text-xs cursor-pointer transition">
-                        🚗 Od razu Poziom 2 (Parking)
+                    <button id="start-lvl2-btn" type="button" class="bg-emerald-950 hover:bg-emerald-900 border border-emerald-500/70 px-3 py-2.5 rounded-xl text-emerald-200 font-bold text-xs cursor-pointer transition">
+                        🚗 Poziom 2 (Parking)
+                    </button>
+                    <button id="start-lvl3-btn" type="button" class="bg-amber-950 hover:bg-amber-900 border border-amber-400/80 px-3 py-2.5 rounded-xl text-yellow-200 font-bold text-xs cursor-pointer transition">
+                        🐞 Poziom 3 (Biedronka)
                     </button>
                 </div>
             </div>
         </div>
 
-        <!-- EKRAN PRZEJŚCIA MIĘDZY POZIOMEM 1 A POZIOMEM 2 -->
+        <!-- EKRAN PRZEJŚCIA MIĘDZY POZIOMAMI -->
         <div id="level-transition-screen" class="hidden fixed inset-0 bg-slate-950/92 backdrop-blur-sm flex items-center justify-center p-3 z-30 overflow-y-auto">
             <div class="max-w-md w-full my-auto bg-slate-900 border-2 border-amber-400 rounded-2xl p-5 shadow-2xl text-center">
-                <div class="text-3xl mb-2">🚪🌙🚗🕊️</div>
-                <div class="inline-block px-2.5 py-0.5 rounded-full bg-purple-950 border border-purple-500 text-purple-200 text-[10px] font-bold uppercase tracking-wider mb-1">
+                <div id="transition-emojis" class="text-3xl mb-2">🚪🌙🚗🕊️</div>
+                <div id="transition-tag" class="inline-block px-2.5 py-0.5 rounded-full bg-purple-950 border border-purple-500 text-purple-200 text-[10px] font-bold uppercase tracking-wider mb-1">
                     POZIOM 1 UKOŃCZONY!
                 </div>
-                <h2 class="font-gothic text-xl font-black text-amber-300 mb-2">
+                <h2 id="transition-title" class="font-gothic text-xl font-black text-amber-300 mb-2">
                     WYJŚCIE ZE SZPITALA — PARKING!
                 </h2>
-                <p class="text-slate-200 text-xs sm:text-sm leading-relaxed mb-4">
-                    Udało Ci się odepchnąć psychiatrę Xanaxara i otworzyć drzwi ewakuacyjne! Wypadasz z miotłą na <strong class="text-sky-300">nocny parking szpitalny</strong>, ale przed bramą czekają <strong class="text-blue-300">ochroniarze z latarkami</strong> oraz <strong class="text-yellow-300">gadające gołębie</strong> na latarniach!
+                <p id="transition-desc" class="text-slate-200 text-xs sm:text-sm leading-relaxed mb-4">
+                    Udało Ci się odepchnąć psychiatrę Xanaxara i otworzyć drzwi ewakuacyjne! Wypadasz na nocny parking szpitalny pełen ochroniarzy i gadających gołębi.
                 </p>
-                <button id="go-level-2-btn" type="button" class="btn-gothic w-full py-2.5 rounded-xl text-white font-gothic font-bold text-xs sm:text-sm tracking-wider cursor-pointer">
-                    WEJDŹ NA PARKING (POZIOM 2) ➔
+                <button id="next-level-btn" type="button" class="btn-gothic w-full py-2.5 rounded-xl text-white font-gothic font-bold text-xs sm:text-sm tracking-wider cursor-pointer">
+                    DALEJ ➔
                 </button>
             </div>
         </div>
@@ -257,7 +268,7 @@
                     „Masz, to ci pomoże. Jesteś chory.”
                 </p>
                 <p id="gameover-reason" class="text-slate-300 text-xs sm:text-[13px] mb-4 leading-relaxed">
-                    Opętany psychiatra Xanaxar, ochrona parkingu i białe kitle otoczyli pacjenta!
+                    Przeciwnicy otoczyli pacjenta i przerwali ucieczkę!
                 </p>
                 <div class="flex flex-col sm:flex-row gap-2 justify-center text-xs sm:text-sm">
                     <button id="retry-checkpoint-btn" type="button" class="btn-gothic px-4 py-2 rounded-xl text-white font-bold cursor-pointer">
@@ -274,7 +285,7 @@
         <div id="victory-screen" class="hidden fixed inset-0 bg-slate-100/95 text-slate-900 backdrop-blur-sm flex items-center justify-center p-3 z-30 overflow-y-auto">
             <div class="max-w-xl w-full my-auto bg-white border-2 border-slate-900 rounded-2xl p-4 sm:p-5 shadow-2xl text-center">
                 <div class="inline-block px-2.5 py-0.5 rounded-full bg-amber-300 border border-slate-900 text-slate-900 text-[10px] font-extrabold uppercase tracking-wider mb-1.5">
-                    💡 ZAPALAJĄ SIĘ REFLEKTORY NA PARKINGU... PLOT TWIST!
+                    💡 ZAPALAJĄ SIĘ JASNE ŚWIATŁA W SKLEPIE... PLOT TWIST!
                 </div>
                 <h2 class="font-gothic text-lg sm:text-2xl font-black text-slate-900 mb-2">
                     TO NIE PLAGA DEMONÓW — TO CHOROBA PSYCHICZNA!
@@ -284,29 +295,28 @@
                     <div class="flex flex-col sm:flex-row items-center gap-3">
                         <div class="w-44 h-24 bg-white border border-slate-800 rounded-lg flex items-center justify-center shrink-0 overflow-hidden">
                             <svg viewBox="0 0 220 130" class="w-full h-full">
-                                <rect x="0" y="0" width="220" height="105" fill="#e0f2fe"/>
+                                <rect x="0" y="0" width="220" height="105" fill="#fef9c3"/>
                                 <rect x="0" y="105" width="220" height="25" fill="#cbd5e1"/>
                                 <rect x="55" y="6" width="110" height="6" rx="3" fill="#fef08a" stroke="#0f172a" stroke-width="1.5"/>
-                                <rect x="28" y="55" width="26" height="50" rx="4" fill="#ffffff" stroke="#0f172a" stroke-width="2"/>
+                                <rect x="28" y="55" width="26" height="50" rx="4" fill="#ef4444" stroke="#0f172a" stroke-width="2"/>
                                 <circle cx="41" cy="42" r="11" fill="#fed7aa" stroke="#0f172a" stroke-width="2"/>
-                                <path d="M33 56 Q41 70 49 56" fill="none" stroke="#475569" stroke-width="2"/>
-                                <text x="41" y="25" font-size="8" font-weight="bold" text-anchor="middle" fill="#0f172a">Dr Xanaxar</text>
+                                <text x="41" y="25" font-size="8" font-weight="bold" text-anchor="middle" fill="#0f172a">Kier. Rej.</text>
                                 <rect x="100" y="60" width="24" height="45" rx="4" fill="#93c5fd" stroke="#0f172a" stroke-width="2"/>
                                 <circle cx="112" cy="47" r="10" fill="#fed7aa" stroke="#0f172a" stroke-width="2"/>
                                 <path d="M100 42 Q112 24 124 42 Z" fill="#94a3b8" stroke="#0f172a" stroke-width="2"/>
                                 <line x1="131" y1="30" x2="131" y2="105" stroke="#78350f" stroke-width="3"/>
                                 <rect x="123" y="99" width="16" height="6" fill="#eab308" stroke="#0f172a" stroke-width="1.5"/>
                                 <text x="112" y="20" font-size="8" font-weight="bold" text-anchor="middle" fill="#b91c1c">"Pacjent"</text>
-                                <rect x="168" y="58" width="24" height="47" rx="4" fill="#1e3a8a" stroke="#0f172a" stroke-width="2"/>
+                                <rect x="168" y="58" width="24" height="47" rx="4" fill="#ffffff" stroke="#0f172a" stroke-width="2"/>
                                 <circle cx="180" cy="45" r="10" fill="#fed7aa" stroke="#0f172a" stroke-width="2"/>
-                                <text x="180" y="25" font-size="8" font-weight="bold" text-anchor="middle" fill="#0f172a">Ochrona + 🕊️</text>
+                                <text x="180" y="25" font-size="8" font-weight="bold" text-anchor="middle" fill="#0f172a">Dr Xanaxar</text>
                             </svg>
                         </div>
                         <div class="text-[11px] sm:text-xs text-slate-800 space-y-1 leading-snug">
                             <p><strong>Prawda wychodzi na jaw!</strong> Żadnej plagi demonów ani spisku nie było — to choroba psychiczna i halucynacje pacjenta.</p>
-                            <p>🧹 Twoja potężna „Magiczna Miotła” to <strong>zwykła szczotka sprzątaczki Halinki</strong>!</p>
-                            <p>👮‍♂️ „Ochroniarze” na parkingu próbowali tylko pomóc Ci wrócić do środka, a <strong>„gadające gołębie”</strong> to zwykłe miejskie gołębie gruchające na latarni!</p>
-                            <p>🩺 „Mag Xanaxar” to psychiatra, który spokojnie powtarzał: <em>„Masz, to ci pomoże. Jesteś chory.”</em></p>
+                            <p>🧹 „Magiczna Miotła” to <strong>zwykła szczotka sprzątaczki Halinki</strong>, a zawinięty „pistolet” to <strong>plastikowy pistolet zabawkowy na kuleczki z kosza promocyjnego</strong>!</p>
+                            <p>🏪 „Kierownik Rejonowy” w Biedronce po prostu liczył palety i pytał, czy pacjent potrzebuje pomocy, a „gołębie” gruchały przy wejściu po bułkę.</p>
+                            <p>🩺 Psychiatra Xanaxar spokojnie powtarzał: <em>„Masz, to ci pomoże. Jesteś chory.”</em></p>
                         </div>
                     </div>
                 </div>
@@ -318,7 +328,7 @@
                     </div>
                     <div class="bg-purple-100 border border-purple-400 rounded-xl p-2">
                         <div class="text-[10px] uppercase font-bold text-purple-800">Ranga Pacjenta</div>
-                        <div id="enlightenment-rank" class="text-xs sm:text-sm font-black text-purple-950 mt-0.5">Pogromca Parkingu i Gołębi</div>
+                        <div id="enlightenment-rank" class="text-xs sm:text-sm font-black text-purple-950 mt-0.5">Postrach Kierownika Rejonowego</div>
                     </div>
                 </div>
 
@@ -338,31 +348,30 @@
         const WHISPER_LINES = [
             "Ssszyyy... pacjent znowu ma wizje...",
             "Psychiatra Xanaxar mówi: jesteś chory...",
-            "Czemu ten pacjent biega z miotłą Halinki?",
-            "Gołębie na parkingu wszystko widzą...",
-            "Odpychaj ich miotłą, pacjencie!",
+            "Zawiniął pistolet ochroniarzowi na parkingu!",
+            "Kierownik rejonowy zaraz wezwie posiłki...",
+            "Odpychaj ich miotłą i pistoletem, pacjencie!",
             "Nie daj się złapać na tabletki Xanax-Tox...",
-            "Ochroniarz już gwiżdże przy szlabanie...",
+            "Gołębie widziały jak wchodzi do Biedronki...",
             "Sssz-sz-sz... słyszysz ten szept za plecami?"
         ];
 
         const PIGEON_QUOTES = [
             "Gruuu! Okruchy należą do nas, pacjencie!",
-            "Gru-gru! Szlaban jest zamknięty!",
-            "Widziałem cię z latarni, masz miotłę Halinki!",
-            "Gruuu! Nie przejdziesz przez parking!",
-            "Dawaj bułkę albo pikuję!",
-            "Monitoring parkingu wszystko nagrywa, gruuu!"
+            "Gru-gru! Szlaban i drzwi sklepu otwarte!",
+            "Widziałem jak zawinąłeś pistolet ochroniarzowi!",
+            "Gruuu! Kierownik rejonowy już idzie z paleciakiem!"
         ];
 
         const GUARD_QUOTES = [
             "Stój! Wracaj na oddział!",
-            "Panie pacjencie, proszę oddać tę miotłę!",
-            "Tu jest teren szpitala, zakaz biegania!"
+            "Ej, oddawaj ten pistolet, panie pacjencie!",
+            "Tu jest teren szpitala / sklepu!"
         ];
 
         const PSYCHIATRIST_LINE = "Masz, to ci pomoże. Jesteś chory.";
         const CHIEF_GUARD_LINE = "Zatrzymać pacjenta przy bramie parkingu!";
+        const REGIONAL_MANAGER_LINE = "Kto tu wpuścił pacjenta z miotłą i pistoletem na alejkę?!";
 
         let floatingWhispers = [];
         let psychiatristQuoteTimeout = null;
@@ -372,6 +381,7 @@
         let height = window.innerHeight;
         let gameState = 'START';
         let currentLevel = 1;
+        let hasStolenGun = false;
 
         function showBossBanner(title, line, duration = 3600) {
             const banner = document.getElementById('psychiatrist-quote-banner');
@@ -747,6 +757,11 @@
                 setTimeout(() => this.playTone(880, 'sine', 0.14, 0.1, 1320), 40);
             }
 
+            gunShot() {
+                this.playTone(260, 'sawtooth', 0.12, 0.22, 65);
+                setTimeout(() => this.playTone(920, 'square', 0.09, 0.12, 240), 25);
+            }
+
             broomSmash() {
                 this.playTone(180, 'sawtooth', 0.22, 0.22, 55);
                 setTimeout(() => this.playTone(660, 'triangle', 0.18, 0.14, 990), 45);
@@ -835,6 +850,24 @@
         const canvas = document.getElementById('gameCanvas');
         const ctx = canvas.getContext('2d');
 
+        function updateGunUI() {
+            const badge = document.getElementById('gun-badge');
+            const touchGun = document.getElementById('btn-gun');
+            if (hasStolenGun) {
+                if (badge) badge.classList.remove('hidden');
+                if (touchGun) {
+                    touchGun.classList.remove('hidden');
+                    touchGun.classList.add('flex');
+                }
+            } else {
+                if (badge) badge.classList.add('hidden');
+                if (touchGun) {
+                    touchGun.classList.add('hidden');
+                    touchGun.classList.remove('flex');
+                }
+            }
+        }
+
         function updateTouchVisibility() {
             const touchEl = document.getElementById('touch-controls');
             if (!touchEl) return;
@@ -881,15 +914,15 @@
             "Ała! Jako pacjent nie chcę kolejnego zastrzyku!",
             "Psychiatra Xanaxar znowu celuje Xanax-Toxem!",
             "Ochroniarz z parkingu użył paralizatora!",
-            "Ten gadający gołąb dziobnął mnie w folię!",
-            "Czemu ten diabeł ma klapki Kubota?!"
+            "Kierownik rejonowy rzucił cennikiem w pacjenta!",
+            "Ten gadający gołąb dziobnął mnie w folię!"
         ];
 
         const BROOM_SMASH_QUOTES = [
             "PACJENT ODPYCHA MIOTŁĄ!",
-            "NIE DZIŚ, GOŁĘBIU Z PARKINGU!",
+            "NIE DZIŚ, GOŁĘBIU!",
             "ODSTAW LATARKĘ, OCHRONIARZU!",
-            "ODSTAW STRZYKAWKĘ, BIAŁY KITLU!",
+            "POZDRO OD KIEROWNIKA REJONOWEGO!",
             "WOLNOŚĆ DLA PACJENTA!"
         ];
 
@@ -901,8 +934,14 @@
 
         const BOSS_HIT_QUOTES_LVL2 = [
             "Moja krótkofalówka ochrony!",
-            "Szlaban na parkingu i tak się nie otworzy!",
+            "Oddaj ten pistolet, panie pacjencie!",
             "Wzywam wsparcie wszystkich gołębi!"
+        ];
+
+        const BOSS_HIT_QUOTES_LVL3 = [
+            "Moja kamizelka rejonowa!",
+            "Promocja na żelki właśnie się skończyła!",
+            "Nie strzelaj z pistoletu ochroniarza na alejce!"
         ];
 
         function rectIntersect(a, b) {
@@ -939,7 +978,8 @@
             document.getElementById('vision-text').textContent = `${visPct}%`;
             document.getElementById('crystals-count').textContent = player.crystals;
             document.getElementById('kills-count').textContent = player.kills;
-            document.getElementById('level-badge').textContent = `POZIOM ${currentLevel}/2`;
+            document.getElementById('level-badge').textContent = `POZIOM ${currentLevel}/3`;
+            updateGunUI();
         }
 
         function buildLevel(levelNum = 1) {
@@ -970,6 +1010,7 @@
             addPlat(4880, 0, 100, 740, 'solid');
 
             if (levelNum === 1) {
+                hasStolenGun = false;
                 document.getElementById('zone-title').textContent = 'ODDZIAŁ PACJENTA • SZPITAL XANAXARA';
                 document.getElementById('boss-label').textContent = '🩺 Psychiatra Xanaxar:';
 
@@ -1038,8 +1079,8 @@
                     invulnTimer: 0,
                     kind: 'psychiatrist'
                 };
-            } else {
-                // POZIOM 2: PARKING SZPITALNY (OCHRONIARZE + GADAJĄCE GOŁĘBIE)
+            } else if (levelNum === 2) {
+                hasStolenGun = false;
                 document.getElementById('zone-title').textContent = 'PARKING SZPITALNY • OCHRONA I GOŁĘBIE';
                 document.getElementById('boss-label').textContent = '👮‍♂️ Szef Ochrony Parkingu:';
 
@@ -1060,17 +1101,16 @@
                 addPlat(3350, 420, 170, 24, 'solid');
                 addPlat(3620, 330, 170, 24, 'astral', 'WYSKOK Z MIOTŁĄ!');
                 addPlat(3900, 420, 170, 24, 'solid');
-                addPlat(4180, 330, 170, 24, 'astral', 'BRAMA WOLNOŚCI');
+                addPlat(4180, 330, 170, 24, 'astral', 'BRAMA DO BIEDRONKI');
 
                 decorations.push(
                     { x: 140, y: groundY - 46, type: 'car', color: '#dc2626' },
-                    { x: 260, y: groundY - 125, type: 'sign', text: 'PARKING SZPITALNY: UWAGA NA OCHRONIARZY I GADAJĄCE GOŁĘBIE!' },
+                    { x: 260, y: groundY - 125, type: 'sign', text: 'PARKING SZPITALNY: OCHRONIARZE I GADAJĄCE GOŁĘBIE!' },
                     { x: 680, y: groundY - 46, type: 'car', color: '#2563eb' },
-                    { x: 1150, y: groundY - 125, type: 'sign', text: 'GOŁĘBIE NA PARKINGU MÓWIĄ LUDZKIM GŁOSEM — ZMIATAJ JE!' },
+                    { x: 1150, y: groundY - 125, type: 'sign', text: 'ZMIATAJ GOŁĘBIE I ZAWIŃ PISTOLET OCHRONIARZOWI!' },
                     { x: 1540, y: groundY - 46, type: 'car', color: '#e2e8f0' },
-                    { x: 2150, y: groundY - 125, type: 'sign', text: 'OCHRONA PARKUJE PRZY SZLABANIE — ODBIJAJ PARALIZATORY MIOTŁĄ!' },
                     { x: 2700, y: groundY - 46, type: 'car', color: '#16a34a' },
-                    { x: 3220, y: groundY - 125, type: 'sign', text: 'BUDKA STRAŻNICZA — SZEF OCHRONY PARKUJE PRZED BRAMĄ!' }
+                    { x: 3220, y: groundY - 125, type: 'sign', text: 'SZLABAN PARKU — PRZEJMIJ PISTOLET PRZED BIEDRONKĄ!' }
                 );
 
                 enemies.push(
@@ -1089,7 +1129,7 @@
                     x: 3190,
                     y: groundY - 64,
                     activated: false,
-                    zone: 'SZLABAN WYJAZDOWY PARKU (FINAŁ!)'
+                    zone: 'SZLABAN WYJAZDOWY PARKU'
                 });
 
                 boss = {
@@ -1106,6 +1146,75 @@
                     throwTimer: 0,
                     invulnTimer: 0,
                     kind: 'chief_guard'
+                };
+            } else {
+                // POZIOM 3: BIEDRONKA + ZAWINIĘTY PISTOLET OCHRONIARZA + KIEROWNIK REJONOWY
+                hasStolenGun = true;
+                document.getElementById('zone-title').textContent = 'BIEDRONKA • PISTOLET OCHRONIARZA & KIEROWNIK REJONOWY';
+                document.getElementById('boss-label').textContent = '🛒 Kierownik Rejonowy:';
+
+                addPlat(290, 430, 170, 24, 'solid');
+                addPlat(540, 345, 170, 24, 'solid');
+                addPlat(925, 470, 125, 24, 'astral', 'PÓŁKA Z ŻELKAMI');
+
+                addPlat(1210, 410, 160, 24, 'solid');
+                addPlat(1460, 320, 160, 24, 'astral', 'ALEJKA PROMOCJI');
+                addPlat(1700, 260, 160, 24, 'solid');
+                addPlat(1925, 460, 125, 24, 'astral', 'PRZEJŚCIE PRZY KASACH');
+
+                addPlat(2250, 410, 170, 24, 'solid');
+                addPlat(2520, 320, 170, 24, 'astral', 'STREFa GOŁĘBI W SKLEPIE');
+                addPlat(2780, 410, 160, 24, 'solid');
+                addPlat(3025, 460, 125, 24, 'astral', 'ZAPLECZE KIEROWNIKA');
+
+                addPlat(3350, 420, 170, 24, 'solid');
+                addPlat(3620, 330, 170, 24, 'astral', 'STRZAŁ Z PISTOLETU [R]!');
+                addPlat(3900, 420, 170, 24, 'solid');
+                addPlat(4180, 330, 170, 24, 'astral', 'GABINET KIEROWNIKA REJ.');
+
+                decorations.push(
+                    { x: 130, y: groundY - 56, type: 'shelf' },
+                    { x: 250, y: groundY - 125, type: 'sign', text: 'BIEDRONKA: MASZ ZAWINIĘTY PISTOLET OCHRONIARZA [R/ENTER]!' },
+                    { x: 660, y: groundY - 56, type: 'shelf' },
+                    { x: 1140, y: groundY - 125, type: 'sign', text: 'IDZIESZ ZAŁATWIĆ KIEROWNIKA REJONOWEGO — UWAŻAJ NA OCHRONĘ!' },
+                    { x: 1530, y: groundY - 56, type: 'shelf' },
+                    { x: 2680, y: groundY - 56, type: 'shelf' },
+                    { x: 3200, y: groundY - 125, type: 'sign', text: 'KONIEC ALEJKI — TU CZEKA KIEROWNIK REJONOWY!' }
+                );
+
+                enemies.push(
+                    { x: 520, y: groundY - 52, w: 38, h: 52, vx: 1.7, minX: 420, maxX: 880, type: 'security_guard', alive: true, shootTimer: 40 },
+                    { x: 640, y: 270, w: 36, h: 30, vx: -2.2, minX: 380, maxX: 880, type: 'talking_pigeon', alive: true, baseY: 270, phase: 0.4, talkTimer: 90 },
+                    { x: 1240, y: groundY - 52, w: 38, h: 52, vx: 1.8, minX: 1100, maxX: 1850, type: 'security_guard', alive: true, shootTimer: 28 },
+                    { x: 1440, y: 245, w: 36, h: 30, vx: 2.4, minX: 1180, maxX: 1840, type: 'talking_pigeon', alive: true, baseY: 245, phase: 1.5, talkTimer: 120 },
+                    { x: 1720, y: groundY - 52, w: 38, h: 52, vx: -1.9, minX: 1200, maxX: 1870, type: 'security_guard', alive: true, shootTimer: 55 },
+                    { x: 2240, y: groundY - 52, w: 38, h: 52, vx: 2.0, minX: 2100, maxX: 2940, type: 'security_guard', alive: true, shootTimer: 32 },
+                    { x: 2380, y: 255, w: 36, h: 30, vx: -2.5, minX: 2140, maxX: 2920, type: 'talking_pigeon', alive: true, baseY: 255, phase: 2.1, talkTimer: 75 },
+                    { x: 2640, y: 220, w: 36, h: 30, vx: 2.3, minX: 2350, maxX: 2950, type: 'talking_pigeon', alive: true, baseY: 220, phase: 0.8, talkTimer: 140 },
+                    { x: 2820, y: groundY - 52, w: 38, h: 52, vx: -1.8, minX: 2400, maxX: 2970, type: 'security_guard', alive: true, shootTimer: 50 }
+                );
+
+                checkpoints.push({
+                    x: 3190,
+                    y: groundY - 64,
+                    activated: false,
+                    zone: 'STREFa KIEROWNIKA REJONOWEGO (FINAŁ!)'
+                });
+
+                boss = {
+                    x: 4100,
+                    y: groundY - 82,
+                    w: 56,
+                    h: 82,
+                    vx: -2.3,
+                    minX: 3450,
+                    maxX: 4520,
+                    hp: 4,
+                    maxHp: 4,
+                    alive: true,
+                    throwTimer: 0,
+                    invulnTimer: 0,
+                    kind: 'regional_manager'
                 };
             }
 
@@ -1148,7 +1257,7 @@
                     boss.hp = boss.maxHp;
                     boss.x = 4100;
                     boss.y = 540 - boss.h;
-                    boss.vx = -2.1;
+                    boss.vx = -2.2;
                     boss.throwTimer = 0;
                     boss.invulnTimer = 0;
                 }
@@ -1180,6 +1289,7 @@
                 invulnTimer: 0,
                 broomSwingTimer: 0,
                 broomCooldown: 0,
+                gunCooldown: 0,
                 crystals: keepCrystals,
                 kills: keepKills,
                 walkAnim: 0
@@ -1201,13 +1311,18 @@
 
         function damageBoss() {
             if (!boss || !boss.alive || boss.invulnTimer > 0) return;
-            const quotes = boss.kind === 'chief_guard' ? BOSS_HIT_QUOTES_LVL2 : BOSS_HIT_QUOTES_LVL1;
-            const quote = quotes[3 - boss.hp] || "Panie pacjencie, przestań!";
-            const bossName = boss.kind === 'chief_guard' ? 'Szef Ochrony' : 'Psychiatra Xanaxar';
+            const quotes = boss.kind === 'regional_manager'
+                ? BOSS_HIT_QUOTES_LVL3
+                : (boss.kind === 'chief_guard' ? BOSS_HIT_QUOTES_LVL2 : BOSS_HIT_QUOTES_LVL1);
+            const idx = Math.max(0, boss.maxHp - boss.hp);
+            const quote = quotes[idx] || "Panie pacjencie, przestań!";
+            const bossName = boss.kind === 'regional_manager'
+                ? 'Kierownik Rejonowy'
+                : (boss.kind === 'chief_guard' ? 'Szef Ochrony' : 'Psychiatra Xanaxar');
 
             boss.hp--;
-            boss.invulnTimer = 55;
-            boss.vx = player.x < boss.x ? 2.4 : -2.4;
+            boss.invulnTimer = 50;
+            boss.vx = player.x < boss.x ? 2.5 : -2.5;
             camera.shake = 12;
             sound.bossHit();
             spawnParticles(boss.x + boss.w / 2, boss.y + 24, '#facc15', 26);
@@ -1222,11 +1337,32 @@
                 player.kills++;
                 document.getElementById('boss-hp-container').classList.add('hidden');
                 if (currentLevel === 1) {
-                    showStoryToast('💥 Psychiatra Xanaxar odepchnięty! Biegnij do wyjścia na parking!', 4500);
+                    showStoryToast('💥 Psychiatra Xanaxar odepchnięty! Biegnij na parking!', 4500);
+                } else if (currentLevel === 2) {
+                    showStoryToast('💥 Szef ochrony odepchnięty i pistolet zawinięty! Biegnij do Biedronki!', 4500);
                 } else {
-                    showStoryToast('💥 Szef Ochrony pokonany! Biegnij do bramy parkingu!', 4500);
+                    showStoryToast('💥 Kierownik Rejonowy załatwiony! Podejdź do wyjścia po finał!', 4500);
                 }
             }
+        }
+
+        function shootStolenGun() {
+            if (gameState !== 'PLAYING' || !player || !hasStolenGun || player.gunCooldown > 0) return;
+            player.gunCooldown = 18;
+            sound.gunShot();
+            camera.shake = 5;
+
+            const startX = player.facing === 1 ? player.x + player.w + 8 : player.x - 8;
+            const startY = player.y + 24;
+            projectiles.push({
+                type: 'player_bullet',
+                x: startX,
+                y: startY,
+                vx: player.facing * 11.5,
+                vy: 0,
+                life: 85
+            });
+            spawnParticles(startX, startY, '#fde047', 6);
         }
 
         function triggerBroomSwing() {
@@ -1281,7 +1417,7 @@
 
                     spawnParticles(en.x + en.w / 2, en.y + en.h / 2, '#facc15', 18);
                     const quote = en.type === 'talking_pigeon'
-                        ? 'GRUUU! ZMIECIONY Z PARKINGU!'
+                        ? 'GRUUU! ZMIECIONY GOŁĄB!'
                         : BROOM_SMASH_QUOTES[Math.floor(Math.random() * BROOM_SMASH_QUOTES.length)];
                     spawnBark(en.x, en.y - 18, quote, '#fde047');
                 }
@@ -1289,6 +1425,7 @@
 
             for (let i = projectiles.length - 1; i >= 0; i--) {
                 const p = projectiles[i];
+                if (p.type === 'player_bullet') continue;
                 const pBox = { x: p.x - 18, y: p.y - 14, w: 36, h: 28 };
                 if (rectIntersect(swingBox, pBox)) {
                     projectiles.splice(i, 1);
@@ -1314,6 +1451,24 @@
             sound.setVisionHum(false);
             sound.win();
             canvas.classList.remove('poisoned-canvas');
+
+            const nextBtn = document.getElementById('next-level-btn');
+            if (currentLevel === 1) {
+                document.getElementById('transition-emojis').textContent = '🚪🌙🚗🕊️';
+                document.getElementById('transition-tag').textContent = 'POZIOM 1 UKOŃCZONY!';
+                document.getElementById('transition-title').textContent = 'WYJŚCIE ZE SZPITALA — PARKING!';
+                document.getElementById('transition-desc').innerHTML = 'Udało Ci się odepchnąć psychiatrę Xanaxara! Wypadasz na nocny <strong class="text-sky-300">parking szpitalny</strong> pełen ochroniarzy i gadających gołębi — zawiniesz tam pistolet ochroniarza!';
+                nextBtn.textContent = 'WEJDŹ NA PARKING (POZIOM 2) ➔';
+                nextBtn.onclick = () => startGame(false, 2);
+            } else {
+                document.getElementById('transition-emojis').textContent = '🔫🛒🐞👔';
+                document.getElementById('transition-tag').textContent = 'POZIOM 2 UKOŃCZONY • ZAWINIĘTO PISTOLET!';
+                document.getElementById('transition-title').textContent = 'BIEDRONKA — KIEROWNIK REJONOWY!';
+                document.getElementById('transition-desc').innerHTML = 'Zwinąłeś <strong class="text-amber-300">pistolet ochroniarza</strong> na parkingu! Wbijasz do <strong class="text-yellow-300">Biedronki</strong> (strzał: <strong class="text-rose-300">R / Enter</strong> lub przycisk <strong>STRZAŁ</strong>), żeby załatwić <strong class="text-rose-400">Kierownika Rejonowego</strong>!';
+                nextBtn.textContent = 'WBIIJ DO BIEDRONKI (POZIOM 3) ➔';
+                nextBtn.onclick = () => startGame(false, 3);
+            }
+
             document.getElementById('level-transition-screen').classList.remove('hidden');
             document.getElementById('hud').classList.add('hidden');
             document.getElementById('desktop-hint').classList.add('hidden');
@@ -1342,9 +1497,9 @@
 
             document.getElementById('final-crystals').textContent = player.crystals;
             document.getElementById('final-kills').textContent = player.kills;
-            let rank = 'Pacjent z Parkingu po Przebudzeniu';
-            if (player.kills >= 12) rank = 'Legenda Szpitala i Pogromca Gołębi';
-            else if (player.kills >= 6) rank = 'Niepokorny Pacjent ze Szczotką Halinki';
+            let rank = 'Pacjent z Biedronki po Przebudzeniu';
+            if (player.kills >= 16) rank = 'Legenda Szpitala, Parkingu i Alejek';
+            else if (player.kills >= 8) rank = 'Postrach Kierownika Rejonowego';
             document.getElementById('enlightenment-rank').textContent = rank;
 
             document.getElementById('victory-screen').classList.remove('hidden');
@@ -1366,17 +1521,13 @@
                 const bark = customBark || PLAYER_HIT_QUOTES[Math.floor(Math.random() * PLAYER_HIT_QUOTES.length)];
                 spawnBark(player.x, player.y - 25, bark, '#86efac');
             } else {
-                spawnBark(player.x, player.y - 25, customBark || 'Auć! Jako pacjent użyj miotły [F]!', '#fda4af');
+                spawnBark(player.x, player.y - 25, customBark || 'Auć! Jako pacjent użyj miotły [F] lub pistoletu [R]!', '#fda4af');
             }
 
             showStoryToast(toastMsg, 2600);
 
             if (player.hp <= 0) {
-                triggerGameOver(
-                    currentLevel === 2
-                        ? 'Ochroniarze i gadające gołębie zatrzymali Cię na parkingu szpitalnym!'
-                        : 'Opętany psychiatra Xanaxar i białe kitle zatrzymali Cię na oddziale!'
-                );
+                triggerGameOver('Pacjent został zatrzymany — czas na punkt kontrolny lub nowy start.');
             }
         }
 
@@ -1385,6 +1536,7 @@
 
             if (player.broomSwingTimer > 0) player.broomSwingTimer--;
             if (player.broomCooldown > 0) player.broomCooldown--;
+            if (player.gunCooldown > 0) player.gunCooldown--;
 
             if (keys.vision && player.visionEnergy > 0) {
                 player.visionActive = true;
@@ -1546,7 +1698,6 @@
                     en.y = en.baseY + Math.sin(en.phase) * 18;
                 }
 
-                // Gadający gołąb z parkingu — lata, gada i pikuje!
                 if (en.type === 'talking_pigeon') {
                     en.phase = (en.phase || 0) + 0.085;
                     en.y = en.baseY + Math.sin(en.phase) * 28;
@@ -1559,7 +1710,6 @@
                     }
                 }
 
-                // Białe kitle rzucają strzykawki, ochroniarze strzelają paralizatorem
                 if ((en.type === 'white_coat' || en.type === 'security_guard') && dist < 480) {
                     en.shootTimer = (en.shootTimer || 60) - 1;
                     if (en.shootTimer <= 0) {
@@ -1586,7 +1736,7 @@
                     if (en.type === 'talking_pigeon') {
                         applyDamage(15, '🕊️ Gadający gołąb dziobnął pacjenta!', false, '🕊️ Gołąb: "Gruuu! Oddawaj okruchy!"');
                     } else if (en.type === 'security_guard') {
-                        applyDamage(20, '👮‍♂️ Ochroniarz złapał pacjenta na parkingu!', true, '👮‍♂️ Ochroniarz: "Wracaj do środka!"');
+                        applyDamage(20, '👮‍♂️ Ochroniarz złapał pacjenta!', true, '👮‍♂️ Ochroniarz: "Wracaj do środka!"');
                     } else {
                         const isSyringe = en.type === 'white_coat';
                         applyDamage(
@@ -1602,10 +1752,14 @@
                 const bDist = Math.hypot(boss.x - player.x, boss.y - player.y);
                 if (bDist < minEnemyDist) minEnemyDist = bDist;
 
-                const bossTitle = boss.kind === 'chief_guard'
-                    ? '👮‍♂️ SZEF OCHRONY PARKINGU (GŁĘBOKI GŁOS):'
-                    : '🩺 MAG XANAXAR — OPĘTANY PSYCHIATRA (GŁĘBOKI GŁOS):';
-                const bossLine = boss.kind === 'chief_guard' ? CHIEF_GUARD_LINE : PSYCHIATRIST_LINE;
+                const bossTitle = boss.kind === 'regional_manager'
+                    ? '👔 KIEROWNIK REJONOWY BIEDRONKI (GŁĘBOKI GŁOS):'
+                    : (boss.kind === 'chief_guard'
+                        ? '👮‍♂️ SZEF OCHRONY PARKINGU (GŁĘBOKI GŁOS):'
+                        : '🩺 MAG XANAXAR — OPĘTANY PSYCHIATRA (GŁĘBOKI GŁOS):');
+                const bossLine = boss.kind === 'regional_manager'
+                    ? REGIONAL_MANAGER_LINE
+                    : (boss.kind === 'chief_guard' ? CHIEF_GUARD_LINE : PSYCHIATRIST_LINE);
 
                 if (!bossIntroduced && bDist < 680) {
                     bossIntroduced = true;
@@ -1623,10 +1777,10 @@
                         boss.throwTimer = 0;
                         const dir = player.x < boss.x ? -1 : 1;
                         projectiles.push({
-                            type: 'pill',
+                            type: boss.kind === 'regional_manager' ? 'price_tag' : 'pill',
                             x: boss.x + boss.w / 2,
                             y: boss.y + 28,
-                            vx: dir * (4.7 + Math.random() * 1.6),
+                            vx: dir * (4.8 + Math.random() * 1.6),
                             vy: -5.2,
                             life: 210
                         });
@@ -1638,7 +1792,7 @@
                 }
 
                 if (rectIntersect(player, boss)) {
-                    applyDamage(25, `⚠️ ${boss.kind === 'chief_guard' ? 'Szef ochrony' : 'Psychiatra Xanaxar'} dopadł pacjenta!`, true);
+                    applyDamage(25, `⚠️ ${boss.kind === 'regional_manager' ? 'Kierownik Rejonowy' : (boss.kind === 'chief_guard' ? 'Szef ochrony' : 'Psychiatra Xanaxar')} dopadł pacjenta!`, true);
                 }
             }
 
@@ -1646,20 +1800,45 @@
 
             for (let i = projectiles.length - 1; i >= 0; i--) {
                 const p = projectiles[i];
-                if (p.type === 'pill') p.vy += 0.24;
+                if (p.type === 'pill' || p.type === 'price_tag') p.vy += 0.24;
                 p.x += p.vx;
                 p.y += p.vy;
                 p.life--;
-                if (p.type === 'pill' && p.y > 532) {
+                if ((p.type === 'pill' || p.type === 'price_tag') && p.y > 532) {
                     p.y = 532;
                     p.vy = -4.5;
                 }
+
+                // Kule z zawiniętego pistoletu ochroniarza trafiają we wrogów i bossa
+                if (p.type === 'player_bullet') {
+                    let hit = false;
+                    for (const en of enemies) {
+                        if (!en.alive) continue;
+                        if (rectIntersect({ x: p.x - 8, y: p.y - 6, w: 16, h: 12 }, en)) {
+                            en.alive = false;
+                            hit = true;
+                            player.kills++;
+                            spawnParticles(en.x + en.w / 2, en.y + en.h / 2, '#facc15', 16);
+                            spawnBark(en.x, en.y - 16, '🔫 TRAFIONY Z PISTOLETU OCHRONIARZA!', '#fde047');
+                            break;
+                        }
+                    }
+                    if (!hit && boss && boss.alive && rectIntersect({ x: p.x - 10, y: p.y - 8, w: 20, h: 16 }, boss)) {
+                        hit = true;
+                        damageBoss();
+                    }
+                    if (hit || p.life <= 0) projectiles.splice(i, 1);
+                    continue;
+                }
+
                 const pBox = { x: p.x - 10, y: p.y - 6, w: 20, h: 12 };
                 if (rectIntersect(player, pBox)) {
                     projectiles.splice(i, 1);
                     const msg = p.type === 'taser'
                         ? '⚡ Ochroniarz trafił pacjenta impulsem!'
-                        : '💊 Pacjent trafiony Xanax-Toxem! Obraz faluje!';
+                        : (p.type === 'price_tag'
+                            ? '🏷️ Kierownik Rejonowy trafił cenówką!'
+                            : '💊 Pacjent trafiony Xanax-Toxem! Obraz faluje!');
                     applyDamage(18, msg, true);
                     continue;
                 }
@@ -1697,7 +1876,7 @@
             }
 
             if (exitDoor && (!boss || !boss.alive) && rectIntersect(player, exitDoor)) {
-                if (currentLevel === 1) {
+                if (currentLevel < 3) {
                     triggerLevelTransition();
                 } else {
                     triggerVictory();
@@ -1715,7 +1894,9 @@
         function draw() {
             ctx.clearRect(0, 0, width, height);
 
-            if (currentLevel === 2) {
+            if (currentLevel === 3) {
+                ctx.fillStyle = player.visionActive ? '#291d06' : '#181308';
+            } else if (currentLevel === 2) {
                 ctx.fillStyle = player.visionActive ? '#0a192f' : '#050811';
             } else {
                 ctx.fillStyle = player.visionActive ? '#0c1326' : '#08090f';
@@ -1741,8 +1922,7 @@
                         ctx.stroke();
                     }
                 }
-            } else {
-                // Nocne gwiazdy i latarnie parkingowe na Poziomie 2
+            } else if (currentLevel === 2) {
                 ctx.fillStyle = '#fef08a';
                 ctx.beginPath();
                 ctx.arc(camera.x + width * 0.8, 95, 24, 0, Math.PI * 2);
@@ -1759,6 +1939,14 @@
                     ctx.lineTo(lx + 101, 540);
                     ctx.closePath();
                     ctx.fill();
+                }
+            } else {
+                // Światła alejek w Biedronce
+                for (let sx = 200; sx < 4800; sx += 440) {
+                    ctx.fillStyle = '#eab308';
+                    ctx.fillRect(sx, 110, 120, 10);
+                    ctx.fillStyle = 'rgba(250, 204, 21, 0.08)';
+                    ctx.fillRect(sx - 20, 120, 160, 420);
                 }
             }
 
@@ -1782,12 +1970,25 @@
                     ctx.arc(dec.x + 24, dec.y + 38, 10, 0, Math.PI * 2);
                     ctx.arc(dec.x + 84, dec.y + 38, 10, 0, Math.PI * 2);
                     ctx.fill();
+                } else if (dec.type === 'shelf') {
+                    ctx.fillStyle = '#78350f';
+                    ctx.fillRect(dec.x, dec.y, 92, 56);
+                    ctx.fillStyle = '#eab308';
+                    ctx.fillRect(dec.x + 6, dec.y + 10, 22, 10);
+                    ctx.fillStyle = '#ef4444';
+                    ctx.fillRect(dec.x + 34, dec.y + 10, 22, 10);
+                    ctx.fillStyle = '#22c55e';
+                    ctx.fillRect(dec.x + 62, dec.y + 10, 22, 10);
+                    ctx.fillStyle = '#facc15';
+                    ctx.fillRect(dec.x + 10, dec.y + 30, 28, 10);
+                    ctx.fillStyle = '#38bdf8';
+                    ctx.fillRect(dec.x + 46, dec.y + 30, 32, 10);
                 } else if (dec.type === 'sign') {
-                    ctx.fillStyle = 'rgba(15, 23, 42, 0.85)';
+                    ctx.fillStyle = 'rgba(15, 23, 42, 0.88)';
                     ctx.fillRect(dec.x - 10, dec.y - 16, dec.text.length * 6.4 + 20, 24);
-                    ctx.strokeStyle = currentLevel === 2 ? '#0284c7' : '#6b21a8';
+                    ctx.strokeStyle = currentLevel === 3 ? '#eab308' : (currentLevel === 2 ? '#0284c7' : '#6b21a8');
                     ctx.strokeRect(dec.x - 10, dec.y - 16, dec.text.length * 6.4 + 20, 24);
-                    ctx.fillStyle = '#e9d5ff';
+                    ctx.fillStyle = '#fef08a';
                     ctx.font = 'bold 11px Inter, sans-serif';
                     ctx.fillText(dec.text, dec.x, dec.y);
                 }
@@ -1808,16 +2009,10 @@
                         ctx.fillText(plat.label, plat.x + 8, plat.y - 5);
                     }
                 } else {
-                    ctx.fillStyle = currentLevel === 2 ? '#111827' : '#1e293b';
+                    ctx.fillStyle = currentLevel === 3 ? '#27272a' : (currentLevel === 2 ? '#111827' : '#1e293b');
                     ctx.fillRect(plat.x, plat.y, plat.w, plat.h);
-                    ctx.fillStyle = currentLevel === 2 ? '#64748b' : '#475569';
+                    ctx.fillStyle = currentLevel === 3 ? '#eab308' : (currentLevel === 2 ? '#64748b' : '#475569');
                     ctx.fillRect(plat.x, plat.y, plat.w, 4);
-                    if (currentLevel === 2 && plat.h >= 150) {
-                        ctx.fillStyle = '#eab308';
-                        for (let mx = plat.x + 20; mx < plat.x + plat.w - 40; mx += 70) {
-                            ctx.fillRect(mx, plat.y + 12, 34, 4);
-                        }
-                    }
                 }
             }
 
@@ -1841,7 +2036,9 @@
                 ctx.font = 'bold 10px Inter, sans-serif';
                 const label = currentLevel === 1
                     ? (open ? 'NA PARKING' : 'ZAMKNIĘTE')
-                    : (open ? 'BRAMA WOLNA' : 'SZLABAN');
+                    : (currentLevel === 2
+                        ? (open ? 'DO BIEDRONKI' : 'SZLABAN')
+                        : (open ? 'KONIEC' : 'KIEROWNIK'));
                 ctx.fillText(label, exitDoor.x + 6, exitDoor.y - 8);
             }
 
@@ -1869,7 +2066,9 @@
                 ctx.save();
                 if (boss.invulnTimer > 0 && Math.floor(boss.invulnTimer / 4) % 2 === 0) ctx.globalAlpha = 0.45;
                 const floatY = boss.y + Math.sin(Date.now() * 0.008) * 5;
-                ctx.fillStyle = boss.kind === 'chief_guard' ? '#1e3a8a' : '#581c87';
+                ctx.fillStyle = boss.kind === 'regional_manager'
+                    ? '#dc2626'
+                    : (boss.kind === 'chief_guard' ? '#1e3a8a' : '#581c87');
                 ctx.beginPath();
                 ctx.moveTo(boss.x + boss.w / 2, floatY);
                 ctx.lineTo(boss.x + boss.w, floatY + boss.h);
@@ -1885,12 +2084,18 @@
                 ctx.fillRect(boss.x + 32, floatY + 24, 7, 5);
                 ctx.font = 'bold 11px Inter, sans-serif';
                 ctx.fillStyle = '#fde047';
-                ctx.fillText(boss.kind === 'chief_guard' ? 'SZEF OCHRONY' : 'PSYCHIATRA XANAXAR', boss.x - 30, floatY - 10);
+                const bTag = boss.kind === 'regional_manager'
+                    ? 'KIEROWNIK REJONOWY'
+                    : (boss.kind === 'chief_guard' ? 'SZEF OCHRONY' : 'PSYCHIATRA XANAXAR');
+                ctx.fillText(bTag, boss.x - 38, floatY - 10);
                 ctx.restore();
             }
 
             for (const p of projectiles) {
-                if (p.type === 'syringe') {
+                if (p.type === 'player_bullet') {
+                    ctx.fillStyle = '#fde047';
+                    ctx.fillRect(p.x - 7, p.y - 3, 14, 6);
+                } else if (p.type === 'syringe') {
                     ctx.fillStyle = '#4ade80';
                     ctx.fillRect(p.x - 11, p.y - 3, 18, 6);
                     ctx.fillStyle = '#f8fafc';
@@ -1900,6 +2105,11 @@
                     ctx.fillRect(p.x - 10, p.y - 4, 20, 8);
                     ctx.fillStyle = '#facc15';
                     ctx.fillRect(p.x - 4, p.y - 2, 8, 4);
+                } else if (p.type === 'price_tag') {
+                    ctx.fillStyle = '#facc15';
+                    ctx.fillRect(p.x - 8, p.y - 6, 16, 12);
+                    ctx.fillStyle = '#dc2626';
+                    ctx.fillRect(p.x - 5, p.y - 3, 10, 4);
                 } else {
                     ctx.fillStyle = '#facc15';
                     ctx.fillRect(p.x - 7, p.y - 4, 7, 8);
@@ -1923,11 +2133,21 @@
                 ctx.fillStyle = player.visionActive ? '#38bdf8' : '#fde047';
                 ctx.fillRect(player.facing === 1 ? player.x + 20 : player.x + 6, player.y + 12, 7, 5);
 
+                // Zawinięty pistolet ochroniarza
+                if (hasStolenGun) {
+                    const gunX = player.facing === 1 ? player.x + player.w - 2 : player.x - 16;
+                    ctx.fillStyle = '#1e293b';
+                    ctx.fillRect(gunX, player.y + 19, 16, 6);
+                    ctx.fillStyle = '#facc15';
+                    ctx.fillRect(player.facing === 1 ? gunX + 12 : gunX - 2, player.y + 19, 4, 4);
+                }
+
+                // Magiczna Miotła
                 const broomX = player.facing === 1 ? player.x + player.w - 2 : player.x - 28;
                 ctx.fillStyle = '#92400e';
-                ctx.fillRect(broomX, player.y + 26, 30, 4);
+                ctx.fillRect(broomX, player.y + 28, 30, 4);
                 ctx.fillStyle = '#facc15';
-                ctx.fillRect(player.facing === 1 ? broomX + 24 : broomX - 8, player.y + 21, 11, 14);
+                ctx.fillRect(player.facing === 1 ? broomX + 24 : broomX - 8, player.y + 23, 11, 14);
 
                 if (player.broomSwingTimer > 0) {
                     ctx.strokeStyle = 'rgba(250, 204, 21, 0.9)';
@@ -1992,7 +2212,6 @@
                 ctx.fillStyle = '#22c55e';
                 ctx.fillRect(x - 10, y + 23, 22, 6);
             } else if (type === 'security_guard') {
-                // Ochroniarz w granatowym mundurze z czapką i latarką
                 ctx.fillStyle = '#1e3a8a';
                 ctx.fillRect(x, y + 6, w, h - 6);
                 ctx.fillStyle = '#0f172a';
@@ -2001,11 +2220,9 @@
                 ctx.fillRect(x + w / 2 - 4, y + 2, 8, 4);
                 ctx.fillStyle = '#fed7aa';
                 ctx.fillRect(x + 8, y + 9, w - 16, 10);
-                // Latarka ochroniarza
                 ctx.fillStyle = '#fef08a';
                 ctx.fillRect(x - 8, y + 24, 14, 5);
             } else if (type === 'talking_pigeon') {
-                // Gadający gołąb z parkingu
                 ctx.fillStyle = '#94a3b8';
                 ctx.beginPath();
                 ctx.ellipse(x + w / 2, y + h / 2 + 2, 16, 11, 0, 0, Math.PI * 2);
@@ -2014,7 +2231,6 @@
                 ctx.beginPath();
                 ctx.arc(x + 10, y + 8, 8, 0, Math.PI * 2);
                 ctx.fill();
-                // Dziób i czerwone oczy
                 ctx.fillStyle = '#f97316';
                 ctx.beginPath();
                 ctx.moveTo(x + 2, y + 8);
@@ -2054,6 +2270,7 @@
             if (['ArrowUp', 'KeyW', 'Space'].includes(e.code)) keys.up = true;
             if (['KeyE', 'ShiftLeft', 'ShiftRight'].includes(e.code)) keys.vision = true;
             if (['KeyF', 'KeyX'].includes(e.code)) triggerBroomSwing();
+            if (['KeyR', 'Enter'].includes(e.code) && gameState === 'PLAYING') shootStolenGun();
             if (e.code === 'KeyG' && gameState === 'PLAYING') {
                 sound.init();
                 sound.triggerNextWhisper();
@@ -2095,6 +2312,7 @@
         bindHoldBtn('btn-jump', () => { keys.up = true; }, () => { keys.up = false; });
         bindHoldBtn('btn-vision', () => { keys.vision = true; }, () => { keys.vision = false; });
         bindHoldBtn('btn-broom', () => { triggerBroomSwing(); }, null);
+        bindHoldBtn('btn-gun', () => { shootStolenGun(); }, null);
 
         function startGame(fromCheckpoint = false, levelNum = 1) {
             sound.init();
@@ -2112,7 +2330,7 @@
 
         document.getElementById('start-btn').addEventListener('click', () => startGame(false, 1));
         document.getElementById('start-lvl2-btn').addEventListener('click', () => startGame(false, 2));
-        document.getElementById('go-level-2-btn').addEventListener('click', () => startGame(false, 2));
+        document.getElementById('start-lvl3-btn').addEventListener('click', () => startGame(false, 3));
         document.getElementById('retry-checkpoint-btn').addEventListener('click', () => startGame(true, currentLevel));
         document.getElementById('retry-full-btn').addEventListener('click', () => startGame(false, 1));
         document.getElementById('play-again-btn').addEventListener('click', () => startGame(false, 1));
