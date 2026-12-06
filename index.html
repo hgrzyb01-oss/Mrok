@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Xanaxar i Szpital Jasnowidza</title>
+    <title>Xanaxar — Opętany Psychiatra</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Comic+Neue:wght@700&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
     <style>
@@ -90,14 +90,14 @@
         <!-- KOMPAKTOWY GÓRNY HUD -->
         <header id="hud" class="hidden fixed top-1.5 left-1.5 right-1.5 pointer-events-none flex flex-wrap items-center justify-between gap-1.5 z-20 text-[11px] sm:text-xs">
             <div class="pointer-events-auto flex items-center gap-2 bg-slate-950/85 border border-purple-800/60 px-2.5 py-1 rounded-xl backdrop-blur-sm">
-                <div class="flex items-center gap-1" title="Odporność Jasnowidza">
+                <div class="flex items-center gap-1" title="Odporność Pacjenta">
                     <span>🧠</span>
                     <div class="w-11 sm:w-20 h-1.5 bg-slate-900 rounded-full overflow-hidden">
                         <div id="hp-bar" class="h-full bg-rose-500 transition-all duration-150" style="width: 100%;"></div>
                     </div>
                     <span id="hp-text" class="font-bold text-rose-300 tabular-nums">100%</span>
                 </div>
-                <div class="flex items-center gap-1" title="Dar Jasnowidzenia — Trzecie Oko (E / Shift)">
+                <div class="flex items-center gap-1" title="Trzecie Oko Pacjenta (E / Shift)">
                     <span>👁️</span>
                     <div class="w-11 sm:w-20 h-1.5 bg-slate-900 rounded-full overflow-hidden">
                         <div id="vision-bar" class="h-full bg-gradient-to-r from-purple-400 to-amber-300 transition-all duration-100" style="width: 100%;"></div>
@@ -109,12 +109,12 @@
 
             <div class="pointer-events-auto flex items-center gap-2 bg-slate-950/85 border border-slate-800/75 px-2.5 py-1 rounded-xl backdrop-blur-sm">
                 <span id="zone-title" class="font-gothic font-bold text-purple-300 hidden lg:inline">
-                    OPUSZCZONY SZPITAL JASNOWIDZA
+                    ODDZIAŁ PACJENTA • SZPITAL XANAXARA
                 </span>
                 <span class="text-amber-300 font-bold" title="Żelki i folia aluminiowa">🍬 <span id="crystals-count">0</span></span>
-                <span class="text-fuchsia-300 font-bold" title="Pokonani wrogowie i Xanaxar">🧹 <span id="kills-count">0</span></span>
+                <span class="text-fuchsia-300 font-bold" title="Odepchnięci i pokonani">🧹 <span id="kills-count">0</span></span>
                 <div id="boss-hp-container" class="hidden flex items-center gap-1.5 pl-2 border-l border-slate-700/80 text-yellow-300 font-bold">
-                    <span>🩺 Xanaxar:</span>
+                    <span>🩺 Psychiatra Xanaxar:</span>
                     <div class="w-12 sm:w-16 h-1.5 bg-slate-900 rounded-full overflow-hidden">
                         <div id="boss-hp-bar" class="h-full bg-yellow-400 transition-all duration-150" style="width: 100%;"></div>
                     </div>
@@ -123,7 +123,7 @@
             </div>
 
             <div class="pointer-events-auto flex items-center gap-1 relative">
-                <button id="whisper-now-btn" type="button" title="Wywołaj szept z zaświatów (G)" class="bg-slate-950/85 hover:bg-purple-950 border border-purple-700/60 text-purple-200 px-2 py-1 rounded-lg font-bold transition cursor-pointer">
+                <button id="whisper-now-btn" type="button" title="Wywołaj szept (G)" class="bg-slate-950/85 hover:bg-purple-950 border border-purple-700/60 text-purple-200 px-2 py-1 rounded-lg font-bold transition cursor-pointer">
                     👻 Szept
                 </button>
                 <button id="mute-btn" type="button" title="Wycisz audio, szepty MP3 i głos (M)" class="bg-slate-950/85 hover:bg-slate-800 border border-purple-700/50 text-purple-200 px-2 py-1 rounded-lg font-bold transition cursor-pointer">
@@ -136,10 +136,10 @@
                     ?
                 </button>
                 <div id="help-popover" class="hidden fixed top-11 right-2 w-64 bg-slate-950/95 border border-purple-700/80 text-slate-200 p-2.5 rounded-xl shadow-2xl text-[11px] leading-snug backdrop-blur-md z-40">
-                    <div><strong class="text-white">A / D lub ◄ / ►:</strong> Bieg</div>
+                    <div><strong class="text-white">A / D lub ◄ / ►:</strong> Bieg pacjenta</div>
                     <div><strong class="text-white">W / ▲ / Spacja:</strong> Podwójny skok</div>
-                    <div><strong class="text-yellow-300">F / X / Lewy Klik:</strong> Magiczna Miotła (zmiata wrogów i odbija strzykawki)</div>
-                    <div><strong class="text-amber-300">E / Shift:</strong> Dar Jasnowidzenia (ukryte mosty i duchy)</div>
+                    <div><strong class="text-yellow-300">F / X / Lewy Klik:</strong> Miotła pacjenta (odpycha wrogów i strzykawki)</div>
+                    <div><strong class="text-amber-300">E / Shift:</strong> Trzecie Oko (ukryte mosty i zjawy)</div>
                     <div><strong class="text-purple-300">G:</strong> Szept • <strong class="text-purple-300">M:</strong> Wycisz</div>
                 </div>
             </div>
@@ -162,7 +162,7 @@
 
         <!-- Kompaktowa podpowiedź na ekranach desktopowych -->
         <div id="desktop-hint" class="hidden sm:block fixed bottom-1.5 left-2 bg-slate-950/65 border border-slate-800/60 text-slate-300/90 px-2 py-0.5 rounded-lg text-[11px] pointer-events-none z-10">
-            [A/D] Ruch • [Spacja/W] Skok x2 • [F/X/Klik] Magiczna Miotła 🧹 • [E/Shift] Trzecie Oko 👁️ • [G] Szept
+            [A/D] Ruch • [Spacja/W] Skok x2 • [F/X/Klik] Miotła 🧹 • [E/Shift] Trzecie Oko 👁️ • [G] Szept
         </div>
 
         <!-- PRZYCISKI DOTYKOWE NA TELEFON -->
@@ -196,25 +196,25 @@
         <div id="start-screen" class="fixed inset-0 bg-slate-950/90 backdrop-blur-sm flex items-center justify-center p-3 z-30 overflow-y-auto">
             <div class="max-w-lg w-full my-auto bg-slate-900/95 border border-purple-700/80 rounded-2xl p-4 sm:p-5 shadow-2xl text-center">
                 <div class="inline-block px-2.5 py-0.5 rounded-full bg-yellow-950/90 border border-yellow-500/70 text-yellow-300 text-[10px] font-bold tracking-wider uppercase mb-1.5">
-                    Horror-Komedia • Szpital Psychiatryczny • Szepty MP3
+                    Ty jako Pacjent • Xanaxar jako Opętany Psychiatra • Szepty MP3
                 </div>
                 <h1 class="font-gothic text-lg sm:text-2xl font-black text-transparent bg-clip-text bg-gradient-to-r from-purple-300 via-amber-200 to-yellow-400 mb-2">
-                    XANAXAR I SZPITAL JASNOWIDZA
+                    XANAXAR — OPĘTANY PSYCHIATRA
                 </h1>
                 <p class="text-slate-200 text-xs sm:text-[13px] leading-relaxed mb-3 bg-slate-950/75 p-2.5 rounded-xl border border-purple-900/60">
-                    Budzisz się jako <strong class="text-amber-300">Jasnowidz</strong> w szpitalu opanowanym przez <strong class="text-rose-400">diabły</strong>, <strong class="text-violet-300">zmutowane mopy</strong> i <strong class="text-emerald-300">ludzi w białych kitlach ze strzykawkami</strong>! Masz <strong class="text-yellow-300">Magiczną Miotłę</strong>, by ich zmiatać i odbijać zastrzyki, a na końcu czeka <strong class="text-fuchsia-400">Mag Xanaxar</strong> — opętany psychiatra próbujący odebrać Ci dar lekami i tabletkami <strong class="text-amber-300">Xanax-Tox</strong>!
+                    Jesteś <strong class="text-amber-300">pacjentem</strong> w szpitalu opanowanym przez <strong class="text-fuchsia-400">Maga Xanaxara</strong> — opętanego psychiatrę, który wmawia Ci chorobę i sypie tabletkami <strong class="text-amber-300">Xanax-Tox</strong>! Po korytarzach grasują <strong class="text-rose-400">diabły</strong>, <strong class="text-violet-300">zmutowane mopy</strong> oraz <strong class="text-emerald-300">ludzie w białych kitlach ze strzykawkami</strong>. Chwyć <strong class="text-yellow-300">miotłę</strong>, odpychaj zagrożenia i ucieknij z oddziału!
                 </p>
 
                 <div class="grid grid-cols-2 gap-2 text-left bg-slate-950/80 p-2.5 rounded-xl border border-slate-800 mb-3.5 text-[11px] sm:text-xs">
-                    <div><strong class="text-yellow-300">🧹 Miotła (F/X/Klik):</strong> <span class="text-slate-400">Zmiata wrogów i odbija strzykawki.</span></div>
+                    <div><strong class="text-yellow-300">🧹 Miotła (F/X/Klik):</strong> <span class="text-slate-400">Odpycha wrogów i odbija strzykawki.</span></div>
                     <div><strong class="text-white">🦘 Ruch i Skok x2:</strong> <span class="text-slate-400">A/D + Spacja/W lub dotyk.</span></div>
-                    <div><strong class="text-amber-300">👁️ Trzecie Oko (E):</strong> <span class="text-slate-400">Odsłania ukryte mosty i duchy.</span></div>
-                    <div><strong class="text-emerald-300">🩺 Xanaxar:</strong> <span class="text-slate-400">„Masz, to ci pomoże. Jesteś chory.”</span></div>
+                    <div><strong class="text-amber-300">👁️ Trzecie Oko (E):</strong> <span class="text-slate-400">Odsłania ukryte mosty i zjawy pacjenta.</span></div>
+                    <div><strong class="text-emerald-300">🩺 Psychiatra Xanaxar:</strong> <span class="text-slate-400">„Masz, to ci pomoże. Jesteś chory.”</span></div>
                 </div>
 
                 <div class="flex flex-col sm:flex-row gap-2 justify-center items-center">
                     <button id="start-btn" type="button" class="btn-gothic w-full sm:w-auto px-5 py-2.5 rounded-xl text-white font-gothic font-bold text-xs sm:text-sm tracking-wider cursor-pointer">
-                        ZACZNIJ UCIECZKĘ
+                        ZACZNIJ UCIECZKĘ PACJENTA
                     </button>
                     <button id="download-html-start" type="button" title="Pobierz kompletny plik HTML" class="w-full sm:w-auto bg-slate-800 hover:bg-slate-700 border border-slate-600 px-3 py-2.5 rounded-xl text-slate-200 font-bold text-xs cursor-pointer transition">
                         📥 Pobierz HTML pod link
@@ -228,13 +228,13 @@
             <div class="max-w-sm w-full my-auto bg-slate-900 border border-emerald-500/80 rounded-2xl p-4 sm:p-5 shadow-2xl text-center">
                 <div class="text-3xl mb-1.5">💉😵‍💫🩺</div>
                 <h2 class="font-gothic text-xl font-black text-emerald-300 mb-1.5">
-                    DOPADLI CIĘ ZE STRZYKAWKĄ!
+                    PSYCHIATRA XANAXAR DOPADŁ PACJENTA!
                 </h2>
                 <p class="font-meme text-xs text-yellow-300 mb-2">
                     „Masz, to ci pomoże. Jesteś chory.”
                 </p>
                 <p id="gameover-reason" class="text-slate-300 text-xs sm:text-[13px] mb-4 leading-relaxed">
-                    Mag Xanaxar i ludzie w białych kitlach próbowali odebrać Ci dar jasnowidzenia!
+                    Opętany psychiatra Xanaxar i białe kitle próbowali podać Ci kolejną dawkę na korytarzu!
                 </p>
                 <div class="flex flex-col sm:flex-row gap-2 justify-center text-xs sm:text-sm">
                     <button id="retry-checkpoint-btn" type="button" class="btn-gothic px-4 py-2 rounded-xl text-white font-bold cursor-pointer">
@@ -267,22 +267,22 @@
                                 <rect x="28" y="55" width="26" height="50" rx="4" fill="#ffffff" stroke="#0f172a" stroke-width="2"/>
                                 <circle cx="41" cy="42" r="11" fill="#fed7aa" stroke="#0f172a" stroke-width="2"/>
                                 <path d="M33 56 Q41 70 49 56" fill="none" stroke="#475569" stroke-width="2"/>
-                                <text x="41" y="25" font-size="8" font-weight="bold" text-anchor="middle" fill="#0f172a">Dr Nowak</text>
+                                <text x="41" y="25" font-size="8" font-weight="bold" text-anchor="middle" fill="#0f172a">Dr Xanaxar</text>
                                 <rect x="100" y="60" width="24" height="45" rx="4" fill="#93c5fd" stroke="#0f172a" stroke-width="2"/>
                                 <circle cx="112" cy="47" r="10" fill="#fed7aa" stroke="#0f172a" stroke-width="2"/>
                                 <path d="M100 42 Q112 24 124 42 Z" fill="#94a3b8" stroke="#0f172a" stroke-width="2"/>
                                 <line x1="131" y1="30" x2="131" y2="105" stroke="#78350f" stroke-width="3"/>
                                 <rect x="123" y="99" width="16" height="6" fill="#eab308" stroke="#0f172a" stroke-width="1.5"/>
-                                <text x="112" y="20" font-size="8" font-weight="bold" text-anchor="middle" fill="#b91c1c">"Jasnowidz"</text>
+                                <text x="112" y="20" font-size="8" font-weight="bold" text-anchor="middle" fill="#b91c1c">"Pacjent"</text>
                                 <rect x="168" y="58" width="24" height="47" rx="4" fill="#f9a8d4" stroke="#0f172a" stroke-width="2"/>
                                 <circle cx="180" cy="45" r="10" fill="#fed7aa" stroke="#0f172a" stroke-width="2"/>
                                 <text x="180" y="25" font-size="8" font-weight="bold" text-anchor="middle" fill="#0f172a">P. Halinka</text>
                             </svg>
                         </div>
                         <div class="text-[11px] sm:text-xs text-slate-800 space-y-1 leading-snug">
-                            <p><strong>Prawda wychodzi na jaw!</strong> Żadnej plagi demonów nie było — to choroba psychiczna i halucynacje.</p>
+                            <p><strong>Prawda wychodzi na jaw!</strong> Żadnej plagi demonów nie było — to choroba psychiczna i halucynacje pacjenta.</p>
                             <p>🧹 Twoja potężna „Magiczna Miotła” to <strong>zwykła szczotka sprzątaczki Halinki</strong> z korytarza!</p>
-                            <p>💉 „Białe kitle ze strzykawkami” to pielęgniarze, którzy mieli tylko <strong>witaminę B12</strong>, a „diabły” to pacjenci w czerwonych bluzach i klapkach Kubota.</p>
+                            <p>💉 „Białe kitle ze strzykawkami” to pielęgniarze, którzy mieli tylko <strong>witaminę B12</strong>, a „diabły” to inni pacjenci w czerwonych bluzach i klapkach Kubota.</p>
                             <p>🩺 „Mag Xanaxar” to psychiatra, który spokojnie powtarzał: <em>„Masz, to ci pomoże. Jesteś chory.”</em>, próbując Ci pomóc!</p>
                         </div>
                     </div>
@@ -290,12 +290,12 @@
 
                 <div class="grid grid-cols-2 gap-2 mb-3 text-xs">
                     <div class="bg-amber-100 border border-amber-400 rounded-xl p-2">
-                        <div class="text-[10px] uppercase font-bold text-amber-800">Zebrane Żelki / Pokonani</div>
+                        <div class="text-[10px] uppercase font-bold text-amber-800">Zebrane Żelki / Odepchnięci</div>
                         <div class="text-base font-black text-amber-900"><span id="final-crystals">0</span> 🍬 / <span id="final-kills">0</span> 🧹</div>
                     </div>
                     <div class="bg-purple-100 border border-purple-400 rounded-xl p-2">
-                        <div class="text-[10px] uppercase font-bold text-purple-800">Ranga Jasnowidza</div>
-                        <div id="enlightenment-rank" class="text-xs sm:text-sm font-black text-purple-950 mt-0.5">Arcymistrz Szczotki Halinki</div>
+                        <div class="text-[10px] uppercase font-bold text-purple-800">Ranga Pacjenta</div>
+                        <div id="enlightenment-rank" class="text-xs sm:text-sm font-black text-purple-950 mt-0.5">Pacjent ze Szczotką Halinki</div>
                     </div>
                 </div>
 
@@ -313,13 +313,13 @@
 
     <script>
         const WHISPER_LINES = [
-            "Oni są w ścianach...",
-            "Płaska Ziemia to spisek gołębi...",
-            "Czemu ten diabeł ma klapki Kubota?",
+            "Ssszyyy... pacjent znowu ma wizje...",
+            "Psychiatra Xanaxar mówi: jesteś chory...",
+            "Czemu ten pacjent biega z miotłą Halinki?",
             "Ssszyyy... białe kitle idą ze strzykawką...",
-            "Zmiataj ich Magiczną Miotłą, Jasnowidzu!",
+            "Odpychaj ich miotłą, pacjencie!",
             "Nie daj się złapać na tabletki Xanax-Tox...",
-            "Ktoś przestawił korytarz o 180 stopni...",
+            "Ktoś znowu zaciął drzwi na oddziale...",
             "Sssz-sz-sz... słyszysz ten szept za plecami?"
         ];
 
@@ -831,25 +831,25 @@
         let exitDoor = null;
 
         const PLAYER_HIT_QUOTES = [
-            "Ała! Chcieli mnie ukłuć strzykawką!",
-            "O nie, Xanax-Tox w białym kitlu!",
-            "Magiczna Miotło, chroń mnie!",
-            "Moja folia aluminiowa się rozmagnesowała!",
+            "Ała! Jako pacjent nie chcę kolejnego zastrzyku!",
+            "Psychiatra Xanaxar znowu celuje Xanax-Toxem!",
+            "Miotło, odpychaj ten biały personel!",
+            "Moja czapka z folii lekko się przesunęła!",
             "Czemu ten diabeł ma klapki Kubota?!"
         ];
 
         const BROOM_SMASH_QUOTES = [
-            "ZAMECIONE MAGICZNĄ MIOTŁĄ!",
-            "WRACAJ DO PIEKŁA, DIABLE!",
-            "ZABIERZ TĘ STRZYKAWKĘ, BIAŁY KITLU!",
-            "ZABIERZ TEN ZMUTOWANY MOP!",
-            "MOC DREWNA I WŁOSIA!"
+            "PACJENT ODPYCHA MIOTŁĄ!",
+            "NIE DZIŚ, DIABLE Z KORYTARZA!",
+            "ODSTAW STRZYKAWKĘ, BIAŁY KITLU!",
+            "ZABIERZ TEN MOP!",
+            "WOLNOŚĆ DLA PACJENTA!"
         ];
 
         const BOSS_HIT_QUOTES = [
-            "Ała! Czym ty mnie bijesz?!",
-            "Moje leki i strzykawki!",
-            "Zostaw mój stetoskop, Jasnowidzu!"
+            "Ała! Panie pacjencie, przestań!",
+            "Moje tabletki i zastrzyki!",
+            "Jestem opętanym psychiatrą, nie bij!"
         ];
 
         function rectIntersect(a, b) {
@@ -916,7 +916,7 @@
 
             addPlat(280, 430, 160, 24, 'solid');
             addPlat(520, 340, 160, 24, 'solid');
-            addPlat(925, 470, 125, 24, 'astral', 'MOST JASNOWIDZA');
+            addPlat(925, 470, 125, 24, 'astral', 'MOST PACJENTA');
 
             addPlat(1200, 410, 150, 24, 'solid');
             addPlat(1440, 320, 160, 24, 'astral', 'WYMIAR MIOTŁY');
@@ -926,22 +926,22 @@
             addPlat(2250, 410, 170, 24, 'solid');
             addPlat(2520, 320, 170, 24, 'astral', 'STRZYKAWKI STOP');
             addPlat(2780, 410, 160, 24, 'solid');
-            addPlat(3025, 460, 125, 24, 'astral', 'SALA FINAŁOWA');
+            addPlat(3025, 460, 125, 24, 'astral', 'GABINET FINAŁOWY');
 
             addPlat(3350, 420, 170, 24, 'solid');
-            addPlat(3620, 330, 170, 24, 'astral', 'SKOK NA GŁOWĘ!');
+            addPlat(3620, 330, 170, 24, 'astral', 'SKOK PACJENTA!');
             addPlat(3900, 420, 170, 24, 'solid');
             addPlat(4180, 330, 170, 24, 'astral', 'WYMIAR MOCY');
 
             decorations.push(
                 { x: 110, y: groundY - 48, type: 'bed' },
-                { x: 240, y: groundY - 125, type: 'sign', text: 'ODDZIAŁ ZAMKNIĘTY: UWAGA NA DIABŁY, MOPY I BIAŁE KITLE!' },
-                { x: 640, y: groundY - 115, type: 'sign', text: 'NACIŚNIJ [F] LUB KLIKNIJ, BY UŻYĆ MAGICZNEJ MIOTŁY 🧹' },
+                { x: 240, y: groundY - 125, type: 'sign', text: 'ODDZIAŁ PACJENTA: UWAGA NA DIABŁY, MOPY I BIAŁE KITLE!' },
+                { x: 640, y: groundY - 115, type: 'sign', text: 'NACIŚNIJ [F] LUB KLIKNIJ, BY UŻYĆ MIOTŁY 🧹' },
                 { x: 1120, y: groundY - 125, type: 'sign', text: 'STREFA OBOWIĄZKOWYCH ZASTRZYKÓW ZE STRZYKAWKI 💉' },
                 { x: 1550, y: groundY - 48, type: 'bed' },
-                { x: 2150, y: groundY - 125, type: 'sign', text: 'BIAŁE KITLE I ZMUTOWANE MOPY POLUJĄ NA JASNOWIDZA!' },
-                { x: 2660, y: groundY - 115, type: 'sign', text: 'ZAKAZ ZAMIATANIA DEMONÓW PO CISZY NOCNEJ' },
-                { x: 3220, y: groundY - 125, type: 'sign', text: 'GABINET MAGA XANAXARA' }
+                { x: 2150, y: groundY - 125, type: 'sign', text: 'OPĘTANY PERSONEL I ZMUTOWANE MOPY POLUJĄ NA PACJENTA!' },
+                { x: 2660, y: groundY - 115, type: 'sign', text: 'ZAKAZ ODPYCHANIA DEMONÓW PO CISZY NOCNEJ' },
+                { x: 3220, y: groundY - 125, type: 'sign', text: 'GABINET PSYCHIATRY XANAXARA' }
             );
 
             items.push(
@@ -974,7 +974,7 @@
                 x: 3190,
                 y: groundY - 64,
                 activated: false,
-                zone: 'SALA MAGA XANAXARA (FINAŁ!)'
+                zone: 'GABINET PSYCHIATRY XANAXARA (FINAŁ!)'
             });
 
             boss = {
@@ -1004,7 +1004,7 @@
             if (!toCheckpoint) {
                 checkpoint = { x: 110, y: 420 };
                 buildLevel();
-                document.getElementById('zone-title').textContent = 'OPUSZCZONY SZPITAL JASNOWIDZA';
+                document.getElementById('zone-title').textContent = 'ODDZIAŁ PACJENTA • SZPITAL XANAXARA';
             } else {
                 projectiles = [];
                 flyingEnemies = [];
@@ -1070,14 +1070,14 @@
 
         function damageBoss() {
             if (!boss || !boss.alive || boss.invulnTimer > 0) return;
-            const quote = BOSS_HIT_QUOTES[3 - boss.hp] || "Moja żółta mana!";
+            const quote = BOSS_HIT_QUOTES[3 - boss.hp] || "Panie pacjencie, przestań!";
             boss.hp--;
             boss.invulnTimer = 55;
             boss.vx = player.x < boss.x ? 2.4 : -2.4;
             camera.shake = 12;
             sound.bossHit();
             spawnParticles(boss.x + boss.w / 2, boss.y + 24, '#facc15', 26);
-            spawnBark(boss.x, boss.y - 25, `Xanaxar: "${quote}"`, '#fde047');
+            spawnBark(boss.x, boss.y - 25, `Psychiatra Xanaxar: "${quote}"`, '#fde047');
             sound.speakWhisper(quote, 0.65);
 
             document.getElementById('boss-hp-bar').style.width = `${Math.max(0, (boss.hp / boss.maxHp) * 100)}%`;
@@ -1087,7 +1087,7 @@
                 boss.alive = false;
                 player.kills++;
                 document.getElementById('boss-hp-container').classList.add('hidden');
-                showStoryToast('💥 Xanaxar pokonany! Biegnij do wyjścia na prawo po finałowy zwrot akcji!', 4500);
+                showStoryToast('💥 Psychiatra Xanaxar odepchnięty! Biegnij do wyjścia na prawo!', 4500);
             }
         }
 
@@ -1191,9 +1191,9 @@
 
             document.getElementById('final-crystals').textContent = player.crystals;
             document.getElementById('final-kills').textContent = player.kills;
-            let rank = 'Foliarz po Przebudzeniu';
-            if (player.kills >= 7) rank = 'Pogromca Diabłów i Szczotek Halinki';
-            else if (player.kills >= 4) rank = 'Jasnowidz z Korytarza';
+            let rank = 'Pacjent po Przebudzeniu';
+            if (player.kills >= 7) rank = 'Niepokorny Pacjent ze Szczotką Halinki';
+            else if (player.kills >= 4) rank = 'Pacjent z Korytarza';
             document.getElementById('enlightenment-rank').textContent = rank;
 
             document.getElementById('victory-screen').classList.remove('hidden');
@@ -1215,13 +1215,13 @@
                 const bark = customBark || PLAYER_HIT_QUOTES[Math.floor(Math.random() * PLAYER_HIT_QUOTES.length)];
                 spawnBark(player.x, player.y - 25, bark, '#86efac');
             } else {
-                spawnBark(player.x, player.y - 25, 'Auć! Użyj Magicznej Miotły [F]!', '#fda4af');
+                spawnBark(player.x, player.y - 25, 'Auć! Jako pacjent użyj miotły [F]!', '#fda4af');
             }
 
             showStoryToast(toastMsg, 2600);
 
             if (player.hp <= 0) {
-                triggerGameOver('Diabły i ludzie w białych kitlach Cię otoczyli i podali dawkę Xanax-Tox!');
+                triggerGameOver('Opętany psychiatra Xanaxar i białe kitle otoczyli Cię i podali dawkę Xanax-Tox!');
             }
         }
 
@@ -1326,13 +1326,12 @@
                 }
             }
 
-            // Bezpieczny powrót z przepaści
             if (player.y > 750) {
                 player.hp -= 20;
                 camera.shake = 10;
                 sound.poisonHit();
                 if (player.hp <= 0) {
-                    triggerGameOver('Wpadłeś w otchłań korytarza i zabrakło Ci sił na ucieczkę...');
+                    triggerGameOver('Pacjent wpadł w otchłań korytarza i zabrakło mu sił...');
                     return;
                 } else {
                     player.x = checkpoint.x;
@@ -1340,12 +1339,11 @@
                     player.vx = 0;
                     player.vy = 0;
                     player.jumpsLeft = 2;
-                    spawnBark(player.x, player.y - 20, 'Magiczna Miotła wyciągnęła Cię z dziury! (-20%)', '#fde047');
+                    spawnBark(player.x, player.y - 20, 'Miotła wyciągnęła pacjenta z dziury! (-20%)', '#fde047');
                     showStoryToast('⚠️ Użyj Trzeciego Oka [E], żeby widzieć ukryte mosty!', 2600);
                 }
             }
 
-            // Przedmioty (żelki i folia aluminiowa)
             for (const it of items) {
                 if (it.collected) continue;
                 const box = { x: it.x - 14, y: it.y - 14, w: 28, h: 28 };
@@ -1356,7 +1354,7 @@
                     if (it.type === 'jelly') {
                         player.hp = Math.min(player.maxHp, player.hp + 25);
                         spawnParticles(it.x, it.y, '#f43f5e', 14);
-                        spawnBark(player.x, player.y - 20, '🍬 Żelki energii (+25% HP)!', '#fda4af');
+                        spawnBark(player.x, player.y - 20, '🍬 Żelki dla pacjenta (+25% HP)!', '#fda4af');
                     } else {
                         player.visionEnergy = Math.min(player.maxVisionEnergy, player.visionEnergy + 40);
                         player.poisonTimer = 0;
@@ -1368,7 +1366,6 @@
                 }
             }
 
-            // Punkty kontrolne
             for (const cp of checkpoints) {
                 if (!cp.activated && Math.abs(player.x - cp.x) < 48) {
                     cp.activated = true;
@@ -1380,7 +1377,6 @@
                 }
             }
 
-            // Wrogowie + obliczanie bliskości zagrożenia dla szeptów MP3
             let minEnemyDist = 9999;
             for (const en of enemies) {
                 if (!en.alive) continue;
@@ -1395,7 +1391,6 @@
                     en.y = en.baseY + Math.sin(en.phase) * 18;
                 }
 
-                // Białe kitle rzucają strzykawki
                 if (en.type === 'white_coat' && dist < 480) {
                     en.shootTimer = (en.shootTimer || 60) - 1;
                     if (en.shootTimer <= 0) {
@@ -1418,13 +1413,12 @@
                     const isSyringe = en.type === 'white_coat';
                     applyDamage(
                         isSyringe ? 22 : 18,
-                        isSyringe ? '💉 Biały kitel trafił Cię ze strzykawki!' : '😈 Zderzenie z demonem korytarza!',
+                        isSyringe ? '💉 Biały kitel trafił pacjenta ze strzykawki!' : '😈 Zderzenie z demonem korytarza!',
                         isSyringe
                     );
                 }
             }
 
-            // Boss: Mag Xanaxar
             if (boss && boss.alive) {
                 const bDist = Math.hypot(boss.x - player.x, boss.y - player.y);
                 if (bDist < minEnemyDist) minEnemyDist = bDist;
@@ -1460,14 +1454,12 @@
                 }
 
                 if (rectIntersect(player, boss)) {
-                    applyDamage(25, '🩺 Mag Xanaxar próbował podać Ci końską dawkę!', true, 'Xanaxar: "Masz, to ci pomoże!"');
+                    applyDamage(25, '🩺 Psychiatra Xanaxar próbował podać pacjentowi dawkę!', true, 'Xanaxar: "Masz, to ci pomoże!"');
                 }
             }
 
-            // Podbij głośność pliku szepty.mp3 proporcjonalnie do zagrożenia
             sound.setDangerLevel(1 - minEnemyDist / 600);
 
-            // Pociski (strzykawki i tabletki Xanax-Tox)
             for (let i = projectiles.length - 1; i >= 0; i--) {
                 const p = projectiles[i];
                 if (p.type === 'pill') p.vy += 0.24;
@@ -1481,13 +1473,12 @@
                 const pBox = { x: p.x - 10, y: p.y - 6, w: 20, h: 12 };
                 if (rectIntersect(player, pBox)) {
                     projectiles.splice(i, 1);
-                    applyDamage(18, '💊 Trafienie Xanax-Toxem! Obraz faluje!', true);
+                    applyDamage(18, '💊 Pacjent trafiony Xanax-Toxem! Obraz faluje!', true);
                     continue;
                 }
                 if (p.life <= 0) projectiles.splice(i, 1);
             }
 
-            // Odlatujący zmieceni wrogowie
             for (let i = flyingEnemies.length - 1; i >= 0; i--) {
                 const fe = flyingEnemies[i];
                 fe.x += fe.vx;
@@ -1498,7 +1489,6 @@
                 if (fe.life <= 0) flyingEnemies.splice(i, 1);
             }
 
-            // Cząsteczki, dymki i unoszące się szepty
             for (let i = particles.length - 1; i >= 0; i--) {
                 const pt = particles[i];
                 pt.x += pt.vx;
@@ -1519,13 +1509,11 @@
                 if (fw.life <= 0) floatingWhispers.splice(i, 1);
             }
 
-            // Drzwi wyjściowe po pokonaniu Xanaxara
             if (exitDoor && (!boss || !boss.alive) && rectIntersect(player, exitDoor)) {
                 triggerVictory();
                 return;
             }
 
-            // Kamera
             const targetCamX = Math.max(0, Math.min(4880 - width, player.x - width * 0.35));
             camera.x += (targetCamX - camera.x) * 0.12;
             if (camera.shake > 0) camera.shake *= 0.85;
@@ -1536,7 +1524,6 @@
         function draw() {
             ctx.clearRect(0, 0, width, height);
 
-            // Tło szpitalnego korytarza
             ctx.fillStyle = player.visionActive ? '#0c1326' : '#08090f';
             ctx.fillRect(0, 0, width, height);
 
@@ -1546,7 +1533,6 @@
             ctx.save();
             ctx.translate(-camera.x + shakeX, -camera.y + shakeY);
 
-            // Okna z kratami i lampy jarzeniowe w tle
             for (let wx = 160; wx < 4800; wx += 420) {
                 ctx.fillStyle = player.visionActive ? '#172554' : '#111625';
                 ctx.fillRect(wx, 140, 96, 130);
@@ -1560,7 +1546,6 @@
                 }
             }
 
-            // Dekoracje (łóżka i tabliczki memiczne)
             for (const dec of decorations) {
                 if (dec.type === 'bed') {
                     ctx.fillStyle = '#475569';
@@ -1580,7 +1565,6 @@
                 }
             }
 
-            // Platformy i ukryte mosty Jasnowidza
             for (const plat of platforms) {
                 if (plat.y < 0 || plat.x < 0 || plat.x > 4850) continue;
                 if (plat.type === 'astral') {
@@ -1603,7 +1587,6 @@
                 }
             }
 
-            // Punkt kontrolny
             for (const cp of checkpoints) {
                 ctx.fillStyle = cp.activated ? '#a855f7' : '#475569';
                 ctx.fillRect(cp.x, cp.y, 8, 64);
@@ -1613,7 +1596,6 @@
                 ctx.fill();
             }
 
-            // Drzwi wyjściowe
             if (exitDoor) {
                 const open = !boss || !boss.alive;
                 ctx.fillStyle = open ? '#16a34a' : '#7f1d1d';
@@ -1626,21 +1608,18 @@
                 ctx.fillText(open ? 'WYJŚCIE' : 'ZAMKNIĘTE', exitDoor.x + 8, exitDoor.y - 8);
             }
 
-            // Przedmioty
             for (const it of items) {
                 if (it.collected) continue;
                 ctx.font = '20px sans-serif';
                 ctx.fillText(it.type === 'jelly' ? '🍬' : '🛡️', it.x - 10, it.y + 7);
             }
 
-            // Wrogowie
             for (const en of enemies) {
                 if (!en.alive) continue;
                 if (en.type === 'sheet_ghost' && !player.visionActive) continue;
                 drawEntity(en.x, en.y, en.w, en.h, en.type);
             }
 
-            // Odlatujący wrogowie po ciosie miotłą
             for (const fe of flyingEnemies) {
                 ctx.save();
                 ctx.translate(fe.x + fe.w / 2, fe.y + fe.h / 2);
@@ -1649,7 +1628,6 @@
                 ctx.restore();
             }
 
-            // Boss: Mag Xanaxar
             if (boss && boss.alive) {
                 ctx.save();
                 if (boss.invulnTimer > 0 && Math.floor(boss.invulnTimer / 4) % 2 === 0) ctx.globalAlpha = 0.45;
@@ -1670,11 +1648,10 @@
                 ctx.fillRect(boss.x + 32, floatY + 24, 7, 5);
                 ctx.font = 'bold 11px Inter, sans-serif';
                 ctx.fillStyle = '#fde047';
-                ctx.fillText('MAG XANAXAR', boss.x - 12, floatY - 10);
+                ctx.fillText('PSYCHIATRA XANAXAR', boss.x - 32, floatY - 10);
                 ctx.restore();
             }
 
-            // Pociski (strzykawki i tabletki)
             for (const p of projectiles) {
                 if (p.type === 'syringe') {
                     ctx.fillStyle = '#4ade80';
@@ -1689,13 +1666,11 @@
                 }
             }
 
-            // Gracz (Jasnowidz z Magiczną Miotłą)
             if (player && typeof player.x === 'number') {
                 ctx.save();
                 if (player.invulnTimer > 0 && Math.floor(player.invulnTimer / 4) % 2 === 0) ctx.globalAlpha = 0.45;
-                ctx.fillStyle = '#4c1d95';
+                ctx.fillStyle = '#93c5fd';
                 ctx.fillRect(player.x, player.y, player.w, player.h);
-                // Czapka z folii aluminiowej
                 ctx.fillStyle = '#cbd5e1';
                 ctx.beginPath();
                 ctx.moveTo(player.x, player.y + 4);
@@ -1703,11 +1678,9 @@
                 ctx.lineTo(player.x + player.w, player.y + 4);
                 ctx.closePath();
                 ctx.fill();
-                // Świecące oczy Jasnowidza
                 ctx.fillStyle = player.visionActive ? '#38bdf8' : '#fde047';
                 ctx.fillRect(player.facing === 1 ? player.x + 20 : player.x + 6, player.y + 12, 7, 5);
 
-                // Magiczna Miotła
                 const broomX = player.facing === 1 ? player.x + player.w - 2 : player.x - 28;
                 ctx.fillStyle = '#92400e';
                 ctx.fillRect(broomX, player.y + 26, 30, 4);
@@ -1725,7 +1698,6 @@
                 ctx.restore();
             }
 
-            // Cząsteczki, dymki dialogowe i szepty unoszące się w powietrzu
             for (const pt of particles) {
                 ctx.fillStyle = pt.color;
                 ctx.fillRect(pt.x, pt.y, pt.size, pt.size);
@@ -1766,7 +1738,6 @@
                 ctx.lineTo(x + 27, y - 4);
                 ctx.lineTo(x + 32, y + 8);
                 ctx.fill();
-                // Klapki Kubota
                 ctx.fillStyle = '#38bdf8';
                 ctx.fillRect(x + 2, y + h - 5, 13, 5);
                 ctx.fillRect(x + 22, y + h - 5, 13, 5);
@@ -1803,7 +1774,6 @@
             requestAnimationFrame(gameLoop);
         }
 
-        // Sterowanie klawiaturą
         window.addEventListener('keydown', e => {
             if (['ArrowLeft', 'KeyA'].includes(e.code)) keys.left = true;
             if (['ArrowRight', 'KeyD'].includes(e.code)) keys.right = true;
@@ -1831,7 +1801,6 @@
             if (e.button === 0 && gameState === 'PLAYING') triggerBroomSwing();
         });
 
-        // Przyciski dotykowe na telefon
         function bindHoldBtn(id, onDown, onUp) {
             const el = document.getElementById(id);
             if (!el) return;
@@ -1853,7 +1822,6 @@
         bindHoldBtn('btn-vision', () => { keys.vision = true; }, () => { keys.vision = false; });
         bindHoldBtn('btn-broom', () => { triggerBroomSwing(); }, null);
 
-        // Przyciski interfejsu
         function startGame(fromCheckpoint = false) {
             sound.init();
             resetPlayer(fromCheckpoint);
